@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.DTOs;
+﻿namespace MTGPlexer.DTOs;
 
 /// <summary>
 /// Records property information specific to the domain of this library. This record is used by processes

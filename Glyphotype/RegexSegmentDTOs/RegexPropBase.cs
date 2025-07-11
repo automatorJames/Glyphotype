@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.RegexSegmentDTOs;
+﻿namespace MTGPlexer.RegexSegmentDTOs;
 
 /// <summary>
 /// The base class for all TokenUnit properties associated with some Regex pattern, including child TokenUnit properties.

@@ -1,7 +1,7 @@
 ﻿using Dapper;
 using Microsoft.Data.SqlClient;
 
-namespace MTGCardParser.Data;
+namespace MTGPlexer.Data;
 
 public static class DataGetter
 {

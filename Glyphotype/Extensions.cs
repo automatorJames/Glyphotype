@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser;
+﻿namespace MTGPlexer;
 
 public static class Extensions
 {

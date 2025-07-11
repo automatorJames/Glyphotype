@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenUnits;
+﻿namespace MTGPlexer.TokenUnits;
 
 [NoSpaces]
 public class GainOrLoseAbility : TokenUnit

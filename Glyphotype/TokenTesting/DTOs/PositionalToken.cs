@@ -1,5 +1,5 @@
 ﻿// PositionalToken.cs
-namespace MTGCardParser.TokenTesting.DTOs;
+namespace MTGPlexer.TokenTesting.DTOs;
 
 public record PositionalToken
 {
@@ -24,7 +24,7 @@ public record PositionalToken
         if (childIndex.HasValue)
             CaptureId += $"-child{childIndex.Value}";
 
-        // The Children list is created here, which is needed for segment digestion.
+        // The list of children is created here, which is needed for segment digestion.
         foreach (var (child, idx) in token.ChildTokens.OrderBy(c => c.MatchSpan.Position.Absolute).Select((token, index) => (token, index)))
             Children.Add(new(child, card, lineIndex, tokenIndex, idx));
 

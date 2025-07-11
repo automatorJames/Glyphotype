@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenTesting.DTOs;
+﻿namespace MTGPlexer.TokenTesting.DTOs;
 
 public record CapturedLine
 {

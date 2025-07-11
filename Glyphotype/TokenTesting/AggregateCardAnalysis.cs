@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenTesting;
+﻿namespace MTGPlexer.TokenTesting;
 
 public class AggregateCardAnalysis
 {

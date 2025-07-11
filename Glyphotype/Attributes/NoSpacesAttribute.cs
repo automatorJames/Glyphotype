@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.Attributes;
+﻿namespace MTGPlexer.Attributes;
 
 [AttributeUsage(AttributeTargets.Class)]
 public class NoSpacesAttribute : Attribute;

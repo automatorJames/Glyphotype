@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenUnits;
+﻿namespace MTGPlexer.TokenUnits;
 
 //public class QuotedAbility : TokenUnitBase
 //{

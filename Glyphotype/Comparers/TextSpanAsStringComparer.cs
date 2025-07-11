@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.Comparers;
+﻿namespace MTGPlexer.Comparers;
 
 class TextSpanAsStringComparer : IEqualityComparer<TextSpan>
 {

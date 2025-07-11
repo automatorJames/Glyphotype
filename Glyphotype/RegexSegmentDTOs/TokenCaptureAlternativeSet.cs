@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.RegexSegmentDTOs;
+﻿namespace MTGPlexer.RegexSegmentDTOs;
 
 /// <summary>
 /// This record contains a group of two or more alternative TokenRegexProps. It is expected that exactly

@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenTesting.DTOs;
+﻿namespace MTGPlexer.TokenTesting.DTOs;
 
 /// <summary>
 /// Represents a sub-segment of a TokenSegmentLeaf, ready for final rendering.

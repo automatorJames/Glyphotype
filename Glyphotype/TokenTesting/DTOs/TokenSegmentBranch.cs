@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenTesting.DTOs;
+﻿namespace MTGPlexer.TokenTesting.DTOs;
 
 /// <summary>
 /// Represents a nested child token as a segment within its parent.

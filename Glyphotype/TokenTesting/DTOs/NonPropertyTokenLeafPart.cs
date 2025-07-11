@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenTesting.DTOs;
+﻿namespace MTGPlexer.TokenTesting.DTOs;
 
 /// <summary>
 /// A part of a leaf that is simple, un-captured text.

@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.BaseClasses;
+﻿namespace MTGPlexer.BaseClasses;
 
 public abstract class TokenUnit
 {

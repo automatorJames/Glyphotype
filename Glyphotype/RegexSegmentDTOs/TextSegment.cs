@@ -1,6 +1,6 @@
 ﻿using System.Text;
 
-namespace MTGCardParser.RegexSegmentDTOs;
+namespace MTGPlexer.RegexSegmentDTOs;
 
 /// <summary>
 /// Records a simple string Regex pattern, and applies context-aware ("smart") word boundaries as appropriate.

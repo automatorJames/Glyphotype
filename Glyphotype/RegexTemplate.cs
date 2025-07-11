@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser;
+﻿namespace MTGPlexer;
 
 public class RegexTemplate
 {

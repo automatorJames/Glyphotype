@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.Static;
+﻿namespace MTGPlexer.Static;
 
 public static class Lists
 {

@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 
-namespace MTGCardParser.TokenTesting;
+namespace MTGPlexer.TokenTesting;
 
 public class CapturePropComparer : IEqualityComparer<RegexPropInfo>
 {

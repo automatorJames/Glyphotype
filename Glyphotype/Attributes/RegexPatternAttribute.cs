@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.Attributes;
+﻿namespace MTGPlexer.Attributes;
 
 [AttributeUsage(AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false)]
 public class RegexPatternAttribute : Attribute

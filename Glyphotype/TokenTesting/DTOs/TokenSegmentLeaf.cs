@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenTesting.DTOs;
+﻿namespace MTGPlexer.TokenTesting.DTOs;
 
 /// <summary>
 /// Represents a content leaf whose text has been fully segmented into

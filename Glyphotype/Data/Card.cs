@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.Data;
+﻿namespace MTGPlexer.Data;
 
 public class Card
 {

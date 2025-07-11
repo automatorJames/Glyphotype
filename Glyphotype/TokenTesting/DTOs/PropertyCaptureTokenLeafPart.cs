@@ -1,4 +1,4 @@
-﻿namespace MTGCardParser.TokenTesting.DTOs;
+﻿namespace MTGPlexer.TokenTesting.DTOs;
 
 /// <summary>
 /// A part of a leaf that corresponds to a captured property on a TokenUnit.
