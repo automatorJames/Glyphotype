@@ -4,6 +4,7 @@ public abstract record NestedSpan
 (
     string Path,
     int NestedDepth,
-    DeterministicPalette Palette
+    DeterministicPalette Palette,
+    bool IgnoreInAnalysis
 );
 
