@@ -1,7 +1,7 @@
 ﻿namespace MTGPlexer.TokenUnits;
 
 [IsolateForTesting]
-public class TestThing : TokenUnitOneOf
+public class AlternatingClass : TokenUnitOneOf
 //public class TestThing : TokenUnit
 {
     //public TestThing() : base("the number of", nameof(CardKeyword), nameof(EnchantCard)) { }
@@ -12,8 +12,8 @@ public class TestThing : TokenUnitOneOf
     //public CardKeyword CardKeyword { get; set; }
     //public EnchantCard EnchantCard { get; set; }
 
-    public LandType LandType { get; set; }
-    public WildCard WildCard { get; set; }
+    public LandType LandTypeProp { get; set; }
+    public WildCard WildCardProp { get; set; }
 }
 
 public enum WildCard
