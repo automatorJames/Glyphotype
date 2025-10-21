@@ -1,130 +1,157 @@
-﻿// /wwwroot/js/typeExpressions.js
-
+/**
+ * Initializes the hover-highlighting functionality for the type expressions page.
+ * It attaches mouseover and mouseout listeners to the main container.
+ */
 function initializeTypeExpressionsHover() {
     const container = document.querySelector('.type-card-container');
-    if (!container) return;
-
+    if (!container)
+        return;
     container.addEventListener('mouseover', handleMouseOver);
     container.addEventListener('mouseout', handleMouseOut);
 }
-
+/**
+ * Handles the mouseover event to apply highlighting and lowlighting treatments.
+ * It determines the active data paths from the hovered element and updates the card's state.
+ */
 function handleMouseOver(event) {
-    const target = event.target.closest('[data-path]');
+    const target = event.target.closest('[data-path], [data-paths]');
     const card = event.target.closest('.type-card');
-    if (!card) return;
-
-    const hoveredPath = (target && target.dataset.path) ? target.dataset.path : null;
+    if (!card || !target)
+        return;
+    const htmlTarget = target;
+    const hoveredPathsString = htmlTarget.dataset.paths ?? htmlTarget.dataset.path ?? null;
     const currentActivePath = card.dataset.activePath;
-
-    if (hoveredPath === currentActivePath) {
+    if (hoveredPathsString === currentActivePath) {
         return;
     }
-
-    if (hoveredPath) {
-        card.dataset.activePath = hoveredPath;
-    } else {
+    if (hoveredPathsString) {
+        card.dataset.activePath = hoveredPathsString;
+    }
+    else {
         delete card.dataset.activePath;
     }
-
-    const activePaths = getActivePaths(hoveredPath);
+    const activePaths = getAllActivePaths(hoveredPathsString);
     applyTreatments(card, activePaths);
 }
-
+/**
+ * Handles the mouseout event to clear all treatments when the mouse leaves a card.
+ */
 function handleMouseOut(event) {
     const card = event.target.closest('.type-card');
-
-    if (card && !card.contains(event.relatedTarget)) {
+    const relatedTarget = event.relatedTarget;
+    if (card && !card.contains(relatedTarget)) {
         clearAllTreatments(card);
         delete card.dataset.activePath;
     }
 }
-
+/**
+ * Removes all highlight and lowlight attributes from elements within a card.
+ */
 function clearAllTreatments(card) {
     card.querySelectorAll('[highlight-active]').forEach(el => el.removeAttribute('highlight-active'));
     card.querySelectorAll('[lowlight-active]').forEach(el => el.removeAttribute('lowlight-active'));
 }
-
-function getActivePaths(hoveredPath) {
+/**
+ * Generates a Set of all relevant paths from a given string.
+ * This includes the paths themselves and all their parent segments.
+ * e.g., "a.b.c a.d" -> new Set("a.b.c", "a.b", "a", "a.d")
+ * @param pathsString A single path or multiple paths separated by spaces.
+ * @returns A Set containing all active paths.
+ */
+function getAllActivePaths(pathsString) {
     const paths = new Set();
-    if (hoveredPath) {
-        paths.add(hoveredPath);
-        const parts = hoveredPath.split('.');
+    if (!pathsString) {
+        return paths;
+    }
+    const individualPaths = pathsString.split(' ').filter(p => p); // Filter out empty strings
+    for (const path of individualPaths) {
+        paths.add(path);
+        const parts = path.split('.');
         for (let i = parts.length - 1; i > 0; i--) {
             paths.add(parts.slice(0, i).join('.'));
         }
     }
     return paths;
 }
-
+/**
+ * Applies or removes 'highlight-active' and 'lowlight-active' attributes
+ * to all relevant elements within a card based on the set of active paths.
+ * @param card The parent .type-card element.
+ * @param activePaths A Set of paths that should be highlighted.
+ */
 function applyTreatments(card, activePaths) {
-    let isAnyHighlighted = activePaths.size > 0;
-
+    const isAnyHighlighted = activePaths.size > 0;
     // --- Regex Section ---
     const regexSpans = card.querySelectorAll('pre.formatted-regex-fira code span');
     regexSpans.forEach(span => {
-        const spanPath = span.dataset.path;
-        if (spanPath && activePaths.has(spanPath)) {
+        const spanPaths = (span.dataset.paths ?? span.dataset.path ?? '').split(' ');
+        const isMatch = spanPaths.some(p => p && activePaths.has(p));
+        if (isMatch) {
             span.setAttribute('highlight-active', '');
-        } else {
+        }
+        else {
             span.removeAttribute('highlight-active');
         }
     });
-
     if (isAnyHighlighted) {
         regexSpans.forEach(span => {
             if (!span.hasAttribute('highlight-active') && span.dataset.lowlight !== 'None') {
                 span.setAttribute('lowlight-active', '');
-            } else {
+            }
+            else {
                 span.removeAttribute('lowlight-active');
             }
         });
-    } else {
+    }
+    else {
         card.querySelectorAll('[lowlight-active]').forEach(el => el.removeAttribute('lowlight-active'));
     }
-
     // --- Properties Section ---
     const allPropCards = card.querySelectorAll('.property-capture-card');
-
+    const allPropElements = card.querySelectorAll('.properties-container [data-path], .properties-container [data-paths]');
     // Pass 1: Handle highlights on all property elements
-    card.querySelectorAll('.properties-container [data-path]').forEach(el => {
-        if (activePaths.has(el.dataset.path)) {
+    allPropElements.forEach(el => {
+        const elPaths = (el.dataset.paths ?? el.dataset.path ?? '').split(' ');
+        const isMatch = elPaths.some(p => p && activePaths.has(p));
+        if (isMatch) {
             el.setAttribute('highlight-active', '');
-        } else {
+        }
+        else {
             el.removeAttribute('highlight-active');
         }
     });
-
-    // Pass 2: Handle lowlights if any highlight is active
+    // Pass 2: Handle lowlights based on the results of the highlight pass
     if (isAnyHighlighted) {
         allPropCards.forEach(propCard => {
             const hasHighlightedChild = propCard.querySelector('[highlight-active]');
             if (!propCard.hasAttribute('highlight-active') && !hasHighlightedChild) {
                 propCard.setAttribute('lowlight-active', '');
-            } else {
+            }
+            else {
                 propCard.removeAttribute('lowlight-active');
-
-                // If a card is active, check its children for sibling lowlighting
                 const highlightedCanonical = propCard.querySelector('.canonical-representation[highlight-active]');
                 if (highlightedCanonical) {
                     const allCanonicalsInCard = propCard.querySelectorAll('.canonical-representation');
                     allCanonicalsInCard.forEach(c => {
                         if (!c.hasAttribute('highlight-active')) {
                             c.setAttribute('lowlight-active', '');
-                        } else {
+                        }
+                        else {
                             c.removeAttribute('lowlight-active');
                         }
                     });
-                } else {
-                    // If the card is highlighted but no specific child is, remove all child lowlights
+                }
+                else {
                     propCard.querySelectorAll('.canonical-representation[lowlight-active]').forEach(c => c.removeAttribute('lowlight-active'));
                 }
             }
         });
-    } else {
-        // If no highlights are active at all, just clear everything
+    }
+    else {
         allPropCards.forEach(propCard => {
             propCard.removeAttribute('lowlight-active');
             propCard.querySelectorAll('.canonical-representation').forEach(c => c.removeAttribute('lowlight-active'));
         });
     }
 }
+//# sourceMappingURL=type-expressions.js.map
