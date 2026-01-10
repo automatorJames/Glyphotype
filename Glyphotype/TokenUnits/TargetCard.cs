@@ -2,7 +2,7 @@
 
 public class TargetCard : TokenUnit
 {
-    protected override string[] Snippets => ["target", nameof(CardType)];
+    protected override Snippet[] Snippets => ["target", Prop(CardType)];
 
     public CardType CardType { get; set; }
 }
