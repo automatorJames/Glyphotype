@@ -1,14 +1,14 @@
 ﻿namespace MTGPlexer.RegexGeneration.GraphNodes;
 
 /// <summary>
-/// Represents a bool property on a TokenUnit or a bool x-Of PolyItemCapure. Bool property Regexes typically check for the optional presence
+/// Represents a bool property on a TokenUnit or x-Of. Bool property Regexes typically check for the optional presence
 /// of some matching pattern. Such properties are usually expected to have a RegexPattern attribute that defines
 /// its pattern(s), but in the absence of this the normalized property name is matched.
 /// </summary>
 public class BoolNode : LeafNode
 {
-    public BoolNode(Node parentNode, INavigable navigable) 
-        : base(parentNode, navigable)
+    public BoolNode(Node parentNode, PropertySnippet propertySnippet) 
+        : base(parentNode, propertySnippet)
     {
     }
 
