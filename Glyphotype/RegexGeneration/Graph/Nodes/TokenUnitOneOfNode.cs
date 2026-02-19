@@ -8,7 +8,8 @@
 public class TokenUnitOneOfNode : TokenUnitNode
 {
     protected override Joiner Joiner => Joiner.Pipe;
-    public TokenUnitOneOfNode(RegexNode parentNode, TypeNavigation navigation) : base(parentNode, navigation)
+    public TokenUnitOneOfNode(RegexNode parentNode, Navigation navigation) 
+        : base(parentNode, navigation)
     {
     }
 }
