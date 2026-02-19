@@ -8,7 +8,6 @@ global using MTGPlexer.RegexGeneration.RegexTemplateLines;
 global using MTGPlexer.StaticRegistry;
 global using MTGPlexer.Colors;
 global using MTGPlexer.TokenAnalysisDTOs.SpanAnalysis;
-global using MTGPlexer.TokenAnalysisDTOs.TypeExpressions;
 global using MTGPlexer.TokenAnalysisDTOs.WordTrees;
 global using MTGPlexer.SnippetHelpers;
 global using MTGPlexer.Tokenizers;
