@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph;
+﻿namespace Glyphotype.RegexGeneration.Graph;
 
 public class LineInfo
 {

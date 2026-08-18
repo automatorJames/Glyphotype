@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.CommonDTOs;
+﻿namespace Glyphotype.CommonDTOs;
 
 public record SourceTextDTO
 {

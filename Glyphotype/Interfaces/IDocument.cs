@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.Interfaces;
+﻿namespace Glyphotype.Interfaces;
 
 public interface IDocument
 {

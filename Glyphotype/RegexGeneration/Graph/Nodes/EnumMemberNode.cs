@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph.Nodes;
+﻿namespace Glyphotype.RegexGeneration.Graph.Nodes;
 
 /// <summary>One (enum member, synonym pattern) pair within an <see cref="EnumNode"/>'s children — a member with N declared synonym patterns produces N of these.</summary>
 public class EnumMemberNode : TerminalRegexNode

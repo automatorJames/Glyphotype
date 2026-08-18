@@ -3,9 +3,9 @@
 @inject IJSRuntime JSRuntime
 @inject RuntimeSettings RuntimeSettings
 @using System.Text
-@using MTGPlexer.Colors
-@using MTGPlexer.CommonDTOs
-@using MTGPlexer.RegexGeneration
+@using Glyphotype.Colors
+@using Glyphotype.CommonDTOs
+@using Glyphotype.RegexGeneration
 @using Microsoft.AspNetCore.Components
 
 <style>
@@ -23,7 +23,7 @@
 
             <div class="type-card" style=@borderColorStyle @key=summary.Type.Name>
                 <div class="card-header">
-                    <TokenTypeName TokenType=@summary.Type />
+                    <GlyphTypeName GlyphType=@summary.Type />
                     <span class="match-count @(summary.OccurrenceCount == 0 ? "zero" : "")">
                         <i class="matches-label">matches:</i> @summary.OccurrenceCount
                     </span>
@@ -81,9 +81,9 @@
         await InvokeAsync(StateHasChanged);
     }
 
-    List<TokenOccurrenceSummary> GetFilteredSummaries()
+    List<GlyphOccurrenceSummary> GetFilteredSummaries()
     {
-        List<TokenOccurrenceSummary> filteredSummaries = DocumentAnalyzer.TokenOccurrenceSummaries.Values.ToList();
+        List<GlyphOccurrenceSummary> filteredSummaries = DocumentAnalyzer.GlyphOccurrenceSummaries.Values.ToList();
 
         if (RuntimeSettings.HideRegexesWithZeroCaptures)
             filteredSummaries = filteredSummaries.Where(x => x.OccurrenceCount > 0).ToList();

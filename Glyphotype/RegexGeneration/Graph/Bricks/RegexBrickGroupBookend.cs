@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph.Bricks;
+﻿namespace Glyphotype.RegexGeneration.Graph.Bricks;
 
 /// <summary>Base type for the opening/closing bricks that bookend a named group, e.g. <c>(?&lt;name&gt;</c> and <c>)</c>.</summary>
 public class RegexBrickGroupBookend : RegexBrick

@@ -1,5 +1,5 @@
 /**
- * Tuning knobs for the hover interaction. These have exactly one home — CardAnalysisInterface's
+ * Tuning knobs for the hover interaction. These have exactly one home — DocumentAnalysisInterface's
  * HoverTreatmentConfig.cs — and arrive here as {@link initializeTypeExpressionsHover}'s config
  * argument; nothing in this file should hardcode a fallback value for any of them.
  */
@@ -18,7 +18,7 @@ let hoverConfig: HoverTreatmentConfig;
 /**
  * Initializes the hover-highlighting functionality for the type expressions page.
  * It attaches mouseover and mouseout listeners to the main container.
- * @param config Timing/opacity knobs, sourced from CardAnalysisInterface.HoverTreatmentConfig.
+ * @param config Timing/opacity knobs, sourced from DocumentAnalysisInterface.HoverTreatmentConfig.
  */
 function initializeTypeExpressionsHover(config: HoverTreatmentConfig): void {
     hoverConfig = config;

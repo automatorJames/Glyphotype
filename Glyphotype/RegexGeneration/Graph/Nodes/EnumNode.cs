@@ -1,7 +1,7 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph.Nodes;
+﻿namespace Glyphotype.RegexGeneration.Graph.Nodes;
 
 /// <summary>
-/// Represents a property on a TokenUnit whose property type is some enum. Enums are special in the sense that the
+/// Represents a property on a Glyph whose property type is some enum. Enums are special in the sense that the
 /// Regex pattern emitted by an enum always comprises all enum members as alternatives, but the property value hydrated
 /// by a specific text match must be isolated to a single member value.
 /// </summary>

@@ -1,9 +1,9 @@
 ﻿global using Microsoft.AspNetCore.Components;
 global using Microsoft.AspNetCore.Components.Web;
 global using Microsoft.JSInterop;
-global using MTGPlexer.Colors;
-global using MTGPlexer.StaticRegistry;
+global using Glyphotype.Colors;
+global using Glyphotype.StaticRegistry;
 global using System.Text.RegularExpressions;
-global using MTGPlexer.TokenEditor;
-global using MTGPlexer.TokenAnalysisDTOs.SpanAnalysis;
-global using MTGPlexer;
+global using Glyphotype.GlyphEditor;
+global using Glyphotype.GlyphAnalysisDTOs.SpanAnalysis;
+global using Glyphotype;

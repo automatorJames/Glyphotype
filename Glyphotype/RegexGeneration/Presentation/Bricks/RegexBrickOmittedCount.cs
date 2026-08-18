@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>A synthetic brick summarizing enum members that never occurred in the analyzed data, e.g. "3 omitted".</summary>
 public class RegexBrickOmittedCount : RegexBrick

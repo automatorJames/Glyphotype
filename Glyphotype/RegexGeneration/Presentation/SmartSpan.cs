@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>A single contiguous run of text within a <see cref="SmartLine"/>, colored with one palette and tagged with the graph node it renders.</summary>
 public record SmartSpan
@@ -13,14 +13,14 @@ public record SmartSpan
     public SpanStylePalette Palette { get; }
 
     /// <summary>
-    /// This span's rendering role, if it has one tagged (see <see cref="TokenRegexSpanKind"/>) — null for
+    /// This span's rendering role, if it has one tagged (see <see cref="RegexSpanKind"/>) — null for
     /// the majority of bricks that just keep the older per-named-group rainbow coloring. Carried alongside
     /// <see cref="Palette"/> so consumers outside color resolution (e.g. deciding which spans should
     /// respond to hover at all) can key off of it too.
     /// </summary>
-    public TokenRegexSpanKind? Kind { get; }
+    public RegexSpanKind? Kind { get; }
 
-    public SmartSpan(string content, string fullyQualifiedName, SpanStylePalette palette, TokenRegexSpanKind? kind = null)
+    public SmartSpan(string content, string fullyQualifiedName, SpanStylePalette palette, RegexSpanKind? kind = null)
     {
         Content = content;
         FullyQualifiedName = fullyQualifiedName;

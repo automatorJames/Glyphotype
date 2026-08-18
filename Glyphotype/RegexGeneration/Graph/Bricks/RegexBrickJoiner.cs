@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph.Bricks;
+﻿namespace Glyphotype.RegexGeneration.Graph.Bricks;
 
 /// <summary>The regex text (if any) that joins two sibling bricks together, e.g. a literal pipe between alternatives.</summary>
 public class RegexBrickJoiner : RegexBrick

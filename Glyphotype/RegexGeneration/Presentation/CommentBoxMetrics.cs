@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// Column-width measurements shared across an entire formatted regex: where the '#' comment separator

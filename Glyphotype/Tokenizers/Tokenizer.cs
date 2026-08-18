@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.Tokenizers;
+﻿namespace Glyphotype.Tokenizers;
 
 public class Tokenizer
 {
@@ -22,7 +22,7 @@ public class Tokenizer
 
         // Pre-filter types to avoid repeating logic inside the while loop
         var filteredTypes = 
-            (scopeToType != null && scopeToType != typeof(TokenUnit)) ? _orderedTypes.Where(x => x.IsAssignableTo(scopeToType)).ToList()
+            (scopeToType != null && scopeToType != typeof(Glyph)) ? _orderedTypes.Where(x => x.IsAssignableTo(scopeToType)).ToList()
             : _orderedTypes;
 
         while (currentIndex < endIndex)
@@ -31,7 +31,7 @@ public class Tokenizer
 
             foreach (var type in filteredTypes)
             {
-                var rootNode = TokenTypeRegistry.RegexGraphs[type];
+                var rootNode = GlyphTypeRegistry.RegexGraphs[type];
 
                 if (rootNode.TryMatch(sourceText, currentIndex, endIndex, out var token))
                 {
@@ -41,7 +41,7 @@ public class Tokenizer
                     tokens.Add(token);
 
                     // Advance by the length of the matched token
-                    // Assuming TokenUnit contains the length or the raw text
+                    // Assuming Glyph contains the length or the raw text
                     currentIndex += token.CaptureValue.Length;
 
                     unmatchedStartIndex = -1;

@@ -1,5 +1,5 @@
 ﻿
-namespace MTGPlexer.RegexGeneration.Graph.Bricks;
+namespace Glyphotype.RegexGeneration.Graph.Bricks;
 
 /// <summary>The closing brick of a named group, e.g. <c>)</c> or <c>)*</c> when a quantifier applies.</summary>
 public class RegexBrickGroupClose : RegexBrickGroupBookend

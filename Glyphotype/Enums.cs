@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace MTGPlexer;
+namespace Glyphotype;
 
 [Flags]
 public enum Proptions

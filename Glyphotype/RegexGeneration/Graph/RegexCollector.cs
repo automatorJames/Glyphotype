@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Graph;
+namespace Glyphotype.RegexGeneration.Graph;
 
 /// <summary>
 /// Accumulates the flat sequence of <see cref="RegexBrick"/>s produced while walking a <see cref="RegexNode"/>

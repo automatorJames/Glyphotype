@@ -2,19 +2,19 @@ import { getFanDelta } from './word-tree-layout-calculator.js';
 /**
  * Generates the SVG <stop> elements for a gradient.
  */
-export function createGradientStops(sourceCardNames, paletteMap, colorProperty, transitionRatio) {
-    const numKeys = sourceCardNames.length;
+export function createGradientStops(sourceDocumentNames, paletteMap, colorProperty, transitionRatio) {
+    const numKeys = sourceDocumentNames.length;
     if (numKeys === 0)
         return '';
     if (numKeys === 1) {
-        const color = paletteMap.get(sourceCardNames[0])?.[colorProperty] ?? '#ccc';
+        const color = paletteMap.get(sourceDocumentNames[0])?.[colorProperty] ?? '#ccc';
         return `<stop offset="0%" stop-color="${color}" /><stop offset="100%" stop-color="${color}" />`;
     }
     const clampedRatio = Math.max(0, Math.min(1, transitionRatio));
     const step = 1 / numKeys;
     const halfTransition = (step * clampedRatio) / 2;
     let stopsHtml = '';
-    sourceCardNames.forEach((key, index) => {
+    sourceDocumentNames.forEach((key, index) => {
         const color = paletteMap.get(key)?.[colorProperty] ?? '#ccc';
         const bandStart = index * step;
         const bandEnd = bandStart + step;
@@ -34,7 +34,7 @@ export function createNode(svg, nodeData, isAdjacencyNode, config, paletteMap, c
     group.setAttribute('class', 'node-group');
     group.id = isAdjacencyNode ? `group-node-${containerId}-${nodeData.id}` : `group-node-${containerId}-main-anchor`;
     if (isAdjacencyNode) {
-        group.dataset.sourceKeys = JSON.stringify(nodeData.sourceOccurrenceCardNames || []);
+        group.dataset.sourceKeys = JSON.stringify(nodeData.sourceOccurrenceDocumentNames || []);
     }
     const baseShape = document.createElementNS("http://www.w3.org/2000/svg", "rect");
     baseShape.setAttribute('class', 'node-shape base-layer');
@@ -52,20 +52,20 @@ export function createNode(svg, nodeData, isAdjacencyNode, config, paletteMap, c
     anchorHoverShape.setAttribute('class', 'anchor-hover-overlay');
     group.append(baseShape, highlightShape, anchorHoverShape);
     if (isAdjacencyNode) {
-        const sourceCardNames = nodeData.sourceOccurrenceCardNames || [];
-        if (sourceCardNames.length > 0) {
+        const sourceDocumentNames = nodeData.sourceOccurrenceDocumentNames || [];
+        if (sourceDocumentNames.length > 0) {
             const defs = svg.querySelector('defs');
             if (defs) {
                 const baseGradientId = `grad-node-base-${containerId}-${nodeData.id}`;
                 const baseGradient = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
                 baseGradient.id = baseGradientId;
-                baseGradient.innerHTML = createGradientStops(sourceCardNames, paletteMap, 'normal', config.gradientTransitionRatio);
+                baseGradient.innerHTML = createGradientStops(sourceDocumentNames, paletteMap, 'normal', config.gradientTransitionRatio);
                 defs.appendChild(baseGradient);
                 baseShape.style.stroke = `url(#${baseGradientId})`;
                 const highlightGradientId = `grad-node-highlight-${containerId}-${nodeData.id}`;
                 const highlightGradient = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
                 highlightGradient.id = highlightGradientId;
-                highlightGradient.innerHTML = createGradientStops(sourceCardNames, paletteMap, 'sat', config.gradientTransitionRatio);
+                highlightGradient.innerHTML = createGradientStops(sourceDocumentNames, paletteMap, 'sat', config.gradientTransitionRatio);
                 defs.appendChild(highlightGradient);
                 highlightShape.style.stroke = `url(#${highlightGradientId})`;
             }
@@ -144,9 +144,9 @@ export function createNode(svg, nodeData, isAdjacencyNode, config, paletteMap, c
 /**
  * Low-level function to create the SVG connector elements (base and highlight paths).
  */
-function emitConnector(svg, pathData, childData, commonCardNames, startX, startY, endX, endY, paletteMap, containerId) {
+function emitConnector(svg, pathData, childData, commonDocumentNames, startX, startY, endX, endY, paletteMap, containerId) {
     const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    group.dataset.sourceKeys = JSON.stringify(commonCardNames);
+    group.dataset.sourceKeys = JSON.stringify(commonDocumentNames);
     group.id = `group-conn-${containerId}-${childData.id}`;
     const basePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
     basePath.setAttribute('class', 'connector-path base-layer');
@@ -158,7 +158,7 @@ function emitConnector(svg, pathData, childData, commonCardNames, startX, startY
     const anchorHoverPath = basePath.cloneNode();
     anchorHoverPath.classList.remove('base-layer');
     anchorHoverPath.setAttribute('class', 'anchor-hover-overlay');
-    if (commonCardNames.length > 0) {
+    if (commonDocumentNames.length > 0) {
         const defs = svg.querySelector('defs');
         if (defs) {
             const idSuffix = `${containerId}-${childData.id}`;
@@ -172,7 +172,7 @@ function emitConnector(svg, pathData, childData, commonCardNames, startX, startY
                 gradient.setAttribute('y1', `${startY}`);
                 gradient.setAttribute('x2', `${endX}`);
                 gradient.setAttribute('y2', `${endY}`);
-                gradient.innerHTML = createGradientStops(commonCardNames, paletteMap, colorProp, 0.1);
+                gradient.innerHTML = createGradientStops(commonDocumentNames, paletteMap, colorProp, 0.1);
                 return gradient;
             };
             if (!defs.querySelector(`#${baseGradientId}`)) {
@@ -191,7 +191,7 @@ function emitConnector(svg, pathData, childData, commonCardNames, startX, startY
 /**
  * Creates and appends a rounded SVG path to connect a parent and child node.
  */
-export function createRoundedConnector(svg, parentData, childData, direction, config, paletteMap, allCards, containerId) {
+export function createRoundedConnector(svg, parentData, childData, direction, config, paletteMap, allDocuments, containerId) {
     const { x: x1, y: y1 } = parentData.layout;
     const { x: x2, y: y2 } = childData.layout;
     const startX = x1 + (direction * config.nodeWidth / 2);
@@ -219,7 +219,7 @@ export function createRoundedConnector(svg, parentData, childData, direction, co
                 ` A ${radius} ${radius} 0 0 ${sweep2} ${midTurnX + radius * direction} ${y2}` +
                 ` L ${endX} ${y2}`;
     }
-    const parentKeys = parentData.id === 'main-anchor' ? allCards : (parentData.sourceKeysSet || new Set());
+    const parentKeys = parentData.id === 'main-anchor' ? allDocuments : (parentData.sourceKeysSet || new Set());
     const childKeys = childData.sourceKeysSet || new Set();
     const commonKeys = [...childKeys].filter(key => parentKeys.has(key));
     emitConnector(svg, pathData, childData, commonKeys, startX, y1, endX, y2, paletteMap, containerId);
@@ -227,14 +227,14 @@ export function createRoundedConnector(svg, parentData, childData, direction, co
 /**
  * Recursively draws all nodes and their connectors for a given tree.
  */
-export function drawNodesAndConnectors(svg, nodes, parentData, direction, config, paletteMap, allCards, containerId) {
+export function drawNodesAndConnectors(svg, nodes, parentData, direction, config, paletteMap, allDocuments, containerId) {
     if (!nodes)
         return;
     for (const node of nodes) {
-        createRoundedConnector(svg, parentData, node, direction, config, paletteMap, allCards, containerId);
+        createRoundedConnector(svg, parentData, node, direction, config, paletteMap, allDocuments, containerId);
         createNode(svg, node, true, config, paletteMap, containerId);
         if (node.children) {
-            drawNodesAndConnectors(svg, node.children, node, direction, config, paletteMap, allCards, containerId);
+            drawNodesAndConnectors(svg, node.children, node, direction, config, paletteMap, allDocuments, containerId);
         }
     }
 }

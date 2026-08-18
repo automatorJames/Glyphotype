@@ -1,14 +1,14 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph.Nodes;
+﻿namespace Glyphotype.RegexGeneration.Graph.Nodes;
 
 /// <summary>
-/// Represents a bool property on a TokenUnit or x-Of. Bool property Regexes typically check for the optional presence
+/// Represents a bool property on a Glyph or x-Of. Bool property Regexes typically check for the optional presence
 /// of some matching pattern. Such properties are usually expected to have a RegexPattern attribute that defines
 /// its pattern(s), but in the absence of this the normalized property name is matched.
 /// </summary>
 public class BoolNode : NamedGroupNode
 {
     public override CaptureNodeKind NodeKind => CaptureNodeKind.Bool;
-    public override Quantifier? Quantifier => MTGPlexer.Quantifier.Optional;
+    public override Quantifier? Quantifier => Glyphotype.Quantifier.Optional;
     protected override bool OneOrMoreRegexPatternsRequired => true;
 
     public BoolNode(RegexNode parentNode, Navigation navigation) 

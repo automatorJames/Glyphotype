@@ -1,8 +1,8 @@
-﻿.token-summary-branch {
+﻿.glyph-summary-branch {
     transition: all var(--transition-time);
 }
 
-.token-type-name {
+.glyph-type-name {
     font-size: 1.15rem;
     font-weight: 300;
     color: var(--color);
@@ -62,7 +62,7 @@ thead tr {
 
 /* --- ACTIVE STATES --- */
 
-.token-summary-header.highlight-active .token-type-name {
+.glyph-summary-header.highlight-active .glyph-type-name {
     color: var(--highlight-color);
 }
 
@@ -82,7 +82,7 @@ tr.highlight-active .prop-capture-table-cell {
 
 /* --- MUTE STATES --- */
 
-.token-summary-header.mute-active .token-type-name {
+.glyph-summary-header.mute-active .glyph-type-name {
     color: var(--lowlight-color);
 }
 
@@ -100,27 +100,27 @@ tr.mute-active .prop-capture-table-cell.value-column {
 
 /* --- COMPLEX OVERRIDES (Parent state affecting children) --- */
 
-.token-summary-branch.highlight-active tr.mute-active .prop-capture-table-cell.first-column {
+.glyph-summary-branch.highlight-active tr.mute-active .prop-capture-table-cell.first-column {
     color: var(--color);
 }
 
-.token-summary-branch.highlight-active tr.mute-active .prop-capture-table-cell.type-column {
+.glyph-summary-branch.highlight-active tr.mute-active .prop-capture-table-cell.type-column {
     color: grey;
 }
 
-.token-summary-branch.highlight-active tr.mute-active .prop-capture-table-cell.value-column {
+.glyph-summary-branch.highlight-active tr.mute-active .prop-capture-table-cell.value-column {
     color: white;
 }
 
 /* If a table has a specific highlighted row, the other rows should be fully muted */
-.token-summary-branch.highlight-active tbody:has(tr.highlight-active) tr.mute-active .prop-capture-table-cell.first-column {
+.glyph-summary-branch.highlight-active tbody:has(tr.highlight-active) tr.mute-active .prop-capture-table-cell.first-column {
     color: var(--lowlight-color);
 }
 
-.token-summary-branch.highlight-active tbody:has(tr.highlight-active) tr.mute-active .prop-capture-table-cell.type-column {
+.glyph-summary-branch.highlight-active tbody:has(tr.highlight-active) tr.mute-active .prop-capture-table-cell.type-column {
     color: dimgrey;
 }
 
-.token-summary-branch.highlight-active tbody:has(tr.highlight-active) tr.mute-active .prop-capture-table-cell.value-column {
+.glyph-summary-branch.highlight-active tbody:has(tr.highlight-active) tr.mute-active .prop-capture-table-cell.value-column {
     color: gray;
 }

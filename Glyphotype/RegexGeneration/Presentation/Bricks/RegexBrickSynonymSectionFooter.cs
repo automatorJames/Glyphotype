@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>A synthetic brick drawing a divider line under a group of enum-member synonym rows.</summary>
 public class RegexBrickSynonymSectionFooter : RegexBrick

@@ -1,21 +1,21 @@
 using Newtonsoft.Json;
 
-namespace MTGPlexer.RegexGeneration.Graph;
+namespace Glyphotype.RegexGeneration.Graph;
 
 [JsonObject(MemberSerialization.OptIn)]
 public class RootCaptureTrace : CaptureTrace
 {
     Dictionary<string, CaptureTrace> _flatCaptureTree { get; } = [];
 
-    public TokenUnitNode RootNode { get; }
+    public GlyphNode RootNode { get; }
     [JsonProperty] public bool IsUnmatchedString { get; }
 
-    public RootCaptureTrace(CaptureContext captureContext, TokenUnitNode rootNode, Capture capture)
+    public RootCaptureTrace(CaptureContext captureContext, GlyphNode rootNode, Capture capture)
         : base(captureContext, rootNode, capture)
     {
         RootNode = rootNode;
         _flatCaptureTree[rootNode.FullyQualifiedName] = this;
-        IsUnmatchedString = rootNode is UnmatchedTokenUnitNode;
+        IsUnmatchedString = rootNode is UnmatchedGlyphNode;
     }
 
     public CaptureTrace this[string fullyQualifiedName]

@@ -1,7 +1,7 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph;
+﻿namespace Glyphotype.RegexGeneration.Graph;
 
 /// <summary>
-/// The compiled regex-matching representation of one root <see cref="TokenUnit"/> type: the
+/// The compiled regex-matching representation of one root <see cref="Glyph"/> type: the
 /// <see cref="Graph.Nodes.RegexNode"/> tree walked from that type, the <see cref="BuiltRegex"/> compiled
 /// from it, and lookup tables (<see cref="NamedGroupFlatGraph"/>, <see cref="SimpleUniqueNames"/>) used
 /// to resolve captures and simplified display names.
@@ -10,11 +10,11 @@ public class RegexGraph
 {
     static readonly char[] _boundaryChars = [' ', '.'];
 
-    /// <summary>The root <see cref="TokenUnit"/> type this graph was built from.</summary>
-    public Type RootTokenUnitType { get; }
+    /// <summary>The root <see cref="Glyph"/> type this graph was built from.</summary>
+    public Type RootGlyphType { get; }
 
     /// <summary>The root of the walked <see cref="Graph.Nodes.RegexNode"/> tree.</summary>
-    public TokenUnitNode RootNode { get; }
+    public GlyphNode RootNode { get; }
 
     /// <summary>The compiled matching regex produced by walking <see cref="RootNode"/>.</summary>
     public BuiltRegex BuiltRegex { get; }
@@ -31,9 +31,9 @@ public class RegexGraph
     /// </summary>
     public Dictionary<string, string> SimpleUniqueNames { get; } = [];
 
-    public RegexGraph(Type rootTokenUnitType, TokenUnitNode rootNode)
+    public RegexGraph(Type rootGlyphType, GlyphNode rootNode)
     {
-        RootTokenUnitType = rootTokenUnitType;
+        RootGlyphType = rootGlyphType;
         RootNode = rootNode;
         RegexCollector collector = new();
         RootNode.AppendRegexBricks(collector);
@@ -42,17 +42,17 @@ public class RegexGraph
         PopulateSimpleUniqueNames();
     }
 
-    /// <summary>Builds the root <see cref="Graph.Nodes.RegexNode"/> for <paramref name="rootTokenUnitType"/> and compiles a full <see cref="RegexGraph"/> from it.</summary>
-    public static RegexGraph Create(Type rootTokenUnitType)
+    /// <summary>Builds the root <see cref="Graph.Nodes.RegexNode"/> for <paramref name="rootGlyphType"/> and compiles a full <see cref="RegexGraph"/> from it.</summary>
+    public static RegexGraph Create(Type rootGlyphType)
     {
-        Navigation navigation = new(rootTokenUnitType);
+        Navigation navigation = new(rootGlyphType);
 
-        var root = TokenUnitNode.GetNodeForNavigaton(null, navigation);
+        var root = GlyphNode.GetNodeForNavigaton(null, navigation);
 
-        if (root is not TokenUnitNode tokenUnitNodeRoot)
-            throw new Exception($"Expected a {nameof(TokenUnitNode)}, but got a {root.GetType().Name}");
+        if (root is not GlyphNode glyphNodeRoot)
+            throw new Exception($"Expected a {nameof(GlyphNode)}, but got a {root.GetType().Name}");
 
-        return new(rootTokenUnitType, tokenUnitNodeRoot);
+        return new(rootGlyphType, glyphNodeRoot);
     }
 
     /// <summary>Depth-first walk populating <see cref="NamedGroupFlatGraph"/> from every named group node in the tree.</summary>
@@ -81,15 +81,15 @@ public class RegexGraph
     }
 
     /// <summary>Attempts to match and hydrate <paramref name="sourceText"/> in full, from its start to its end.</summary>
-    public bool TryMatch(string sourceText, out CaptureUnit tokenUnit) =>
-        TryMatch(sourceText, 0, sourceText.Length, out tokenUnit);
+    public bool TryMatch(string sourceText, out CaptureUnit glyph) =>
+        TryMatch(sourceText, 0, sourceText.Length, out glyph);
 
     /// <summary>
     /// Evaluates if the source text at the current index satisfies the regex and MTG boundary rules.
     /// </summary>
-    public bool TryMatch(string sourceText, int currentIndex, int endIndex, out CaptureUnit tokenUnit)
+    public bool TryMatch(string sourceText, int currentIndex, int endIndex, out CaptureUnit glyph)
     {
-        tokenUnit = null;
+        glyph = null;
         var match = BuiltRegex.Regex.Match(sourceText, currentIndex);
         
         // 1. Regex Success
@@ -106,12 +106,12 @@ public class RegexGraph
             if (endsAtBoundary)
             {
                 CaptureContext captureContext = new(RootNode, match, sourceText);
-                var success = RootNode.TryHydrate(captureContext.RootCaptureTrace, out tokenUnit);
+                var success = RootNode.TryHydrate(captureContext.RootCaptureTrace, out glyph);
 
                 if (!success)
                     return false;
 
-                captureContext.RootCaptureTrace.ClrValue = tokenUnit;
+                captureContext.RootCaptureTrace.ClrValue = glyph;
                 return true;
             }
         }

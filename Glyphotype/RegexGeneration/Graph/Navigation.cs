@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph;
+﻿namespace Glyphotype.RegexGeneration.Graph;
 
 public class Navigation
 {
@@ -14,8 +14,8 @@ public class Navigation
     public Proptions Proptions { get; private set; } = Proptions.None;
     public Quantifier? Quantifier { get; private set; }
 
-    // Only used for navigations to TokenUnit types
-    public TokenTypeConfiguration TokenTypeConfiguration { get; private set; }
+    // Only used for navigations to Glyph types
+    public GlyphTypeConfiguration GlyphTypeConfiguration { get; private set; }
 
     // Convenience bools to simplify logic in Node constructors
     public bool IsCaptureUnitType { get; private set; }
@@ -31,17 +31,29 @@ public class Navigation
             throw new Exception($"This constructor may only be used for {nameof(CaptureUnit)} types");
 
         IsRoot = true;
-        Name = UnderlyingType.Name;
+        Name = GetRegexSafeTypeName(UnderlyingType);
         Patterns = Type.GetCustomAttribute<RegexPatternAttribute>()?.Patterns;
     }
 
-    public Navigation(PropertySnippet propertySnippet)
+    /// <summary>
+    /// A regex-group-name-safe rendering of <paramref name="type"/>'s name: plain for an ordinary type, but
+    /// for a closed generic (e.g. <c>OneOf&lt;CardType, CreatureType&gt;</c>, whose raw <see cref="Type.Name"/>
+    /// is "OneOf`2") strips the backtick-arity suffix and appends each type argument's own safe name (e.g.
+    /// "OneOfCardTypeCreatureType"), since the backtick and any punctuation from a friendly display name
+    /// would otherwise produce an invalid .NET regex named-capture-group identifier.
+    /// </summary>
+    static string GetRegexSafeTypeName(Type type) =>
+        !type.IsGenericType
+            ? type.Name
+            : type.Name[..type.Name.IndexOf('`')] + string.Concat(type.GetGenericArguments().Select(GetRegexSafeTypeName));
+
+    public Navigation(PropertyNib propertyNib)
     {
-        SetTypeInfo(propertySnippet.Type);
-        Name = propertySnippet.Name;
-        Patterns = propertySnippet.Prop.GetCustomAttribute<RegexPatternAttribute>()?.Patterns;
-        Prop = propertySnippet.Prop;
-        Proptions = propertySnippet.Proptions;
+        SetTypeInfo(propertyNib.Type);
+        Name = propertyNib.Name;
+        Patterns = propertyNib.Prop.GetCustomAttribute<RegexPatternAttribute>()?.Patterns;
+        Prop = propertyNib.Prop;
+        Proptions = propertyNib.Proptions;
         IsOptional = Prop.IsDefined(typeof(OptionalAttribute));
     }
 
@@ -55,7 +67,7 @@ public class Navigation
         IsCaptureUnitType = NodeType.IsAssignableTo(typeof(CaptureUnit));
 
         if (IsCaptureUnitType)
-            TokenTypeConfiguration = TokenTypeRegistry.GetTokenUnitTypeConfiguration(NodeType);
+            GlyphTypeConfiguration = GlyphTypeRegistry.GetGlyphTypeConfiguration(NodeType);
     }
 
     public override string ToString() => Name;

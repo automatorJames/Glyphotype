@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph.Nodes;
+﻿namespace Glyphotype.RegexGeneration.Graph.Nodes;
 
 public class IntNode : NamedGroupNode
 {

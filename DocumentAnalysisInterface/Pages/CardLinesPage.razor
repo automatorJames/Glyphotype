@@ -42,11 +42,11 @@
 
         Func<ProcessedDocument, bool> containsPredicate = x =>
             x.Document.Name.Contains(term, StringComparison.OrdinalIgnoreCase) ||
-            x.Lines.Any(line => line.TokenUnits.Any(x => x.CaptureContext.SourceText.Contains(term, StringComparison.OrdinalIgnoreCase)));
+            x.Lines.Any(line => line.Glyphs.Any(x => x.CaptureContext.SourceText.Contains(term, StringComparison.OrdinalIgnoreCase)));
 
         Func<ProcessedDocument, bool> startsWithPredicate = x =>
             x.Document.Name.StartsWith(term, StringComparison.OrdinalIgnoreCase) ||
-            x.Lines.Any(line => line.TokenUnits.Any(x => x.CaptureContext.SourceText.StartsWith(term, StringComparison.OrdinalIgnoreCase)));
+            x.Lines.Any(line => line.Glyphs.Any(x => x.CaptureContext.SourceText.StartsWith(term, StringComparison.OrdinalIgnoreCase)));
 
         return cards
             .Where(containsPredicate)

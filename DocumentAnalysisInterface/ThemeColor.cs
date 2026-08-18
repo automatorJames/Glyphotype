@@ -1,4 +1,4 @@
-﻿namespace CardAnalysisInterface;
+﻿namespace DocumentAnalysisInterface;
 
 public static class ThemeColor
 {

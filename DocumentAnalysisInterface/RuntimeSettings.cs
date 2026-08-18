@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
 
-namespace CardAnalysisInterface
+namespace DocumentAnalysisInterface
 {
     public class RuntimeSettings : IAsyncDisposable
     {

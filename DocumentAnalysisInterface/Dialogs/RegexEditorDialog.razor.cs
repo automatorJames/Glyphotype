@@ -1,20 +1,20 @@
-﻿namespace CardAnalysisInterface.Dialogs;
+﻿namespace DocumentAnalysisInterface.Dialogs;
 
 public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
 {
     [Parameter] public ProcessedLine Line { get; set; } = default!;
-    [Parameter] public EventCallback<EditorTokenUnit> OnClose { get; set; }
+    [Parameter] public EventCallback<EditorGlyph> OnClose { get; set; }
 
     string ClassName
     {
-        get => _editorTokenUnit.ClassName;
+        get => _editorGlyph.ClassName;
         set
         {
-            if (_editorTokenUnit.ClassName == value)
+            if (_editorGlyph.ClassName == value)
                 return;
 
             string cleanName = Regex.Replace(value, @"\s+", "");
-            _editorTokenUnit.Update(preferredClassName: cleanName);
+            _editorGlyph.Update(preferredClassName: cleanName);
         }
     }
 
@@ -23,20 +23,20 @@ public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
     double _menuX;
     double _menuY;
     string _targetPillTypeName = "";
-    EditorPropertySnippet _targetPropertySnippet;
+    EditorPropertyNib _targetPropertyNib;
 
     // UI State
     bool _isDropdownVisible = false;
     bool _isEditingClassName = false;
     bool _shouldFocusClassName = false;
-    List<Type> _allTokenTypes = new();
+    List<Type> _allGlyphTypes = new();
     List<Type> _autocompleteSuggestions = new();
     int _selectedSuggestionIndex = -1;
     bool _isEditorEmpty = true;
     string _textToReplaceForAutocomplete = "";
 
     // Domain Model
-    EditorTokenUnit _editorTokenUnit = default!;
+    EditorGlyph _editorGlyph = default!;
 
     // Interop
     ElementReference _editorElement;
@@ -45,15 +45,15 @@ public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
     protected override void OnInitialized()
     {
         _dotNetRef = DotNetObjectReference.Create(this);
-        _editorTokenUnit = new EditorTokenUnit(Line);
-        _allTokenTypes = TokenTypeRegistry.GetAllTypesExhaustive();
+        _editorGlyph = new EditorGlyph(Line);
+        _allGlyphTypes = GlyphTypeRegistry.GetAllTypesExhaustive();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender && _dotNetRef != null)
         {
-            var colorMap = _allTokenTypes.ToDictionary(
+            var colorMap = _allGlyphTypes.ToDictionary(
                 t => t.Name,
                 t => DeterministicPalette.TypePaletteSet[t].Dark
             );
@@ -72,12 +72,12 @@ public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
     #region JS Invokable Methods
 
     [JSInvokable("OpenPillMenu")]
-    public void OpenPillContextMenu(string typeName, string snippetId, double x, double y)
+    public void OpenPillContextMenu(string typeName, string nibId, double x, double y)
     {
-        _targetPropertySnippet = _editorTokenUnit[snippetId];
-        if (_targetPropertySnippet == null) return;
+        _targetPropertyNib = _editorGlyph[nibId];
+        if (_targetPropertyNib == null) return;
 
-        _targetPillTypeName = _targetPropertySnippet.GetContextMenuDisplayName() ?? typeName;
+        _targetPillTypeName = _targetPropertyNib.GetContextMenuDisplayName() ?? typeName;
         _menuX = x;
         _menuY = y;
         _isPillMenuVisible = true;
@@ -108,14 +108,14 @@ public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
     {
         _isEditorEmpty = fragments.Count == 0 || (fragments.Count == 1 && string.IsNullOrWhiteSpace(fragments[0].Text));
 
-        _editorTokenUnit.Update(fragments: fragments);
+        _editorGlyph.Update(fragments: fragments);
 
         if (!string.IsNullOrEmpty(currentWord) && currentWord.StartsWith("@"))
         {
             _textToReplaceForAutocomplete = currentWord;
             var filter = currentWord.Substring(1);
 
-            _autocompleteSuggestions = _allTokenTypes
+            _autocompleteSuggestions = _allGlyphTypes
                 .Where(t => t.Name.Contains(filter, StringComparison.OrdinalIgnoreCase))
                 .OrderByDescending(t => t.Name.StartsWith(filter, StringComparison.OrdinalIgnoreCase))
                 .ThenBy(t => t.Name)
@@ -137,7 +137,7 @@ public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
     [JSInvokable("SelectSuggestionFromJS")]
     public async Task SelectSuggestionFromJS(string typeName)
     {
-        var type = _allTokenTypes.FirstOrDefault(t => t.Name == typeName);
+        var type = _allGlyphTypes.FirstOrDefault(t => t.Name == typeName);
         if (type != null) await SelectSuggestionByKeyboard(type);
     }
 
@@ -147,7 +147,7 @@ public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
 
     private async Task SyncEditorPills(int forceCaretPos = -1)
     {
-        var fragments = _editorTokenUnit.GetTemplateFragments();
+        var fragments = _editorGlyph.GetTemplateFragments();
         var caretPos = forceCaretPos >= 0
             ? forceCaretPos
             : await JsRuntime.InvokeAsync<int>("regexEditor.getCaretOffset");
@@ -161,10 +161,10 @@ public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
         StateHasChanged();
     }
 
-    private async Task HandlePillAction(SnippetContextAction action)
+    private async Task HandlePillAction(NibContextAction action)
     {
         _isPillMenuVisible = false;
-        _editorTokenUnit.HandleActionOnSnippet(action);
+        _editorGlyph.HandleActionOnNib(action);
         await SyncEditorPills();
         StateHasChanged();
     }
@@ -213,8 +213,8 @@ public partial class RegexEditorDialog : ComponentBase, IAsyncDisposable
 
     private async Task SaveClassToFile()
     {
-        TokenTypeRegistry.CreateAndRegisterNewTypeAndSaveToDisk(_editorTokenUnit);
-        await OnClose.InvokeAsync(_editorTokenUnit);
+        GlyphTypeRegistry.CreateAndRegisterNewTypeAndSaveToDisk(_editorGlyph);
+        await OnClose.InvokeAsync(_editorGlyph);
     }
 
     private Task HandleCancel() => OnClose.InvokeAsync(null);

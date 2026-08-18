@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// Tracks the stack of left/right border-wall spans for currently-open group boxes, so each line's

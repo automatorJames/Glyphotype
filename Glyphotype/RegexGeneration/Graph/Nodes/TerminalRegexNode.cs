@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Graph.Nodes;
+namespace Glyphotype.RegexGeneration.Graph.Nodes;
 
 /// <summary>A leaf node wrapping one literal regex pattern string, with no children of its own.</summary>
 public class TerminalRegexNode : RegexNode

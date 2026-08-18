@@ -2,7 +2,7 @@ let hoverConfig;
 /**
  * Initializes the hover-highlighting functionality for the type expressions page.
  * It attaches mouseover and mouseout listeners to the main container.
- * @param config Timing/opacity knobs, sourced from CardAnalysisInterface.HoverTreatmentConfig.
+ * @param config Timing/opacity knobs, sourced from DocumentAnalysisInterface.HoverTreatmentConfig.
  */
 function initializeTypeExpressionsHover(config) {
     hoverConfig = config;

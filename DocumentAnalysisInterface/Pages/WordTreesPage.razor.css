@@ -69,14 +69,14 @@
     white-space: nowrap;
 }
 
-.header-card-names {
+.header-document-names {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
 }
 
-.card-name-item {
+.document-name-item {
     font-size: 11px;
     font-weight: 300;
     padding: 2px 8px;
@@ -87,11 +87,11 @@
     color: #e0e0e0;
 }
 
-.word-trees-card.highlight-active .card-name-item.lowlight {
+.word-trees-card.highlight-active .document-name-item.lowlight {
     opacity: 0.2;
 }
 
-.word-trees-card.highlight-active .card-name-item.highlight {
+.word-trees-card.highlight-active .document-name-item.highlight {
     border-color: var(--sat-color);
     color: var(--highlight-color);
     opacity: 1;

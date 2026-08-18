@@ -2,7 +2,7 @@
 using Newtonsoft.Json.Converters;
 using System.Collections;
 
-namespace MTGPlexer.RegexGeneration.Graph;
+namespace Glyphotype.RegexGeneration.Graph;
 
 [JsonObject(MemberSerialization.OptIn)]
 public class CaptureTrace : IEnumerable<CaptureTrace>
@@ -119,8 +119,8 @@ public class CaptureTrace : IEnumerable<CaptureTrace>
         if (ClrValue == null)
             return null;
 
-        if (ClrValue is DynamicToken dynamicToken)
-            return dynamicToken.ResolvedType;
+        if (ClrValue is DynamicGlyph dynamicGlyph)
+            return dynamicGlyph.ResolvedType;
 
         return ClrValue.GetType();
     }

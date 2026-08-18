@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Graph.Nodes;
+namespace Glyphotype.RegexGeneration.Graph.Nodes;
 
 /// <summary>A <see cref="RegexNode"/> that was reached via reflection over a type/property, and so carries that reflection metadata as <see cref="Navigation"/>.</summary>
 public abstract class GroupNode : RegexNode

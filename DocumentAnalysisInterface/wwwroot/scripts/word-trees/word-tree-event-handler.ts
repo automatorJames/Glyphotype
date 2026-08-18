@@ -7,7 +7,7 @@ const globalEventState = {
     initialized: false,
     lastHovered: {
         card: null as CardElement | null,
-        cardKeys: new Set<string>(),
+        documentKeys: new Set<string>(),
         mainAnchorHover: false
     }
 };
@@ -55,9 +55,9 @@ function setCardHighlight(card: CardElement, activeKeys: Set<string>) {
     const hasActiveKeys = activeKeys.size > 0;
     card.classList.toggle('highlight-active', hasActiveKeys);
 
-    card.querySelectorAll<HTMLElement>('[data-card-name]').forEach(item => {
-        const cardName = item.dataset.cardName || '';
-        const isHighlighted = hasActiveKeys && activeKeys.has(cardName);
+    card.querySelectorAll<HTMLElement>('[data-document-name]').forEach(item => {
+        const documentName = item.dataset.documentName || '';
+        const isHighlighted = hasActiveKeys && activeKeys.has(documentName);
         item.classList.toggle('highlight', isHighlighted);
         item.classList.toggle('lowlight', hasActiveKeys && !isHighlighted);
     });
@@ -101,7 +101,7 @@ function setCardHighlight(card: CardElement, activeKeys: Set<string>) {
                 if (highlightGrad) {
                     const keysForGradient = sourceKeys.filter((key: string) => activeKeys.has(key));
                     const gradientTransitionRatio = 0.1;
-                    highlightGrad.innerHTML = createGradientStops(keysForGradient, processedData.cardPalettes, 'sat', gradientTransitionRatio);
+                    highlightGrad.innerHTML = createGradientStops(keysForGradient, processedData.documentPalettes, 'sat', gradientTransitionRatio);
                 }
             }
         }
@@ -137,7 +137,7 @@ export function setupGlobalEventHandlers(): void {
         if (last.card && last.card !== card) {
             animateReset(last.card);
             // Clear the state entirely now that we've left the old card's context.
-            globalEventState.lastHovered = { card: null, cardKeys: new Set(), mainAnchorHover: false };
+            globalEventState.lastHovered = { card: null, documentKeys: new Set(), mainAnchorHover: false };
         }
 
         // If we are not on a card, our work is done.
@@ -146,8 +146,8 @@ export function setupGlobalEventHandlers(): void {
         }
 
         // --- We are on a card. Determine the new state. ---
-        const interactiveEl = target.closest<HTMLElement>('[data-card-name], .node-group, .interactive-subspan');
-        let newCardKeys = new Set<string>();
+        const interactiveEl = target.closest<HTMLElement>('[data-document-name], .node-group, .interactive-subspan');
+        let newDocumentKeys = new Set<string>();
         let newMainAnchorHover = false;
 
         if (interactiveEl) {
@@ -156,27 +156,27 @@ export function setupGlobalEventHandlers(): void {
             } else if (interactiveEl.matches('.interactive-subspan')) {
                 const parentNode = interactiveEl.closest<SVGGElement>('.node-group');
                 if (parentNode) {
-                    newCardKeys = new Set(JSON.parse(parentNode.dataset.sourceKeys || '[]'));
+                    newDocumentKeys = new Set(JSON.parse(parentNode.dataset.sourceKeys || '[]'));
                 }
-            } else if (interactiveEl.matches('[data-card-name]')) {
-                newCardKeys = new Set([interactiveEl.dataset.cardName!]);
+            } else if (interactiveEl.matches('[data-document-name]')) {
+                newDocumentKeys = new Set([interactiveEl.dataset.documentName!]);
             } else if (interactiveEl.matches('.node-group')) {
-                newCardKeys = new Set(JSON.parse(interactiveEl.dataset.sourceKeys || '[]'));
+                newDocumentKeys = new Set(JSON.parse(interactiveEl.dataset.sourceKeys || '[]'));
             }
         }
 
         // Re-read the state as it may have been cleared above.
         const currentLastState = globalEventState.lastHovered;
         if (card === currentLastState.card &&
-            areSetsEqual(newCardKeys, currentLastState.cardKeys) &&
+            areSetsEqual(newDocumentKeys, currentLastState.documentKeys) &&
             newMainAnchorHover === currentLastState.mainAnchorHover) {
             return;
         }
 
         // Apply new state and update the global tracker.
-        setCardHighlight(card, newCardKeys);
+        setCardHighlight(card, newDocumentKeys);
         setAnchorHoverEffect(card, newMainAnchorHover);
 
-        globalEventState.lastHovered = { card, cardKeys: newCardKeys, mainAnchorHover: newMainAnchorHover };
+        globalEventState.lastHovered = { card, documentKeys: newDocumentKeys, mainAnchorHover: newMainAnchorHover };
     });
 }

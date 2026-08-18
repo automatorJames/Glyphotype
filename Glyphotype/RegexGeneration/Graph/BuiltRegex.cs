@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph;
+﻿namespace Glyphotype.RegexGeneration.Graph;
 
 /// <summary>
 /// The compiled result of walking a <see cref="RegexNode"/> graph: the flat brick sequence, the
@@ -26,7 +26,7 @@ public class BuiltRegex
     }
 
     /// <summary>Builds the formatted, colorized, commented representation of this regex for human-readable output.</summary>
-    public SmartRegex ToSmartRegex(TokenOccurrenceSummary summary, RegexGraph regexGraph, bool includeSupplementalLines = true) =>
+    public SmartRegex ToSmartRegex(GlyphOccurrenceSummary summary, RegexGraph regexGraph, bool includeSupplementalLines = true) =>
         new(_regexBricks, summary, regexGraph, includeSupplementalLines);
 
     public override string ToString() => MinifiedRegex;

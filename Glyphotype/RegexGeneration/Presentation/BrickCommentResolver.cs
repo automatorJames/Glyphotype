@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// The single place that decides what display comment text a <see cref="RegexBrick"/> gets. Nothing in

@@ -1,9 +1,9 @@
 using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
-using MTGPlexer.Data;
-using MTGPlexer.Interfaces;
-using MTGPlexer.TokenAnalysisDTOs;
+using MTGGlyphs.Data;
+using Glyphotype.Interfaces;
+using Glyphotype.GlyphAnalysisDTOs;
 
-namespace CardAnalysisInterface;
+namespace DocumentAnalysisInterface;
 public class Program
 {
     public static async Task Main(string[] args)

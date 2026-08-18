@@ -30,7 +30,7 @@ export const wordTreeObservers = new Map<string, WordTreeObserver>();
 function processSpanForClient(rawSpan: AnalyzedSpan): ProcessedAnalyzedSpan {
     const traverseAndAugmentNodes = (nodes: AdjacencyNode[]): void => {
         for (const node of nodes) {
-            node.sourceKeysSet = new Set(node.sourceOccurrenceCardNames);
+            node.sourceKeysSet = new Set(node.sourceOccurrenceDocumentNames);
 
             if (node.children) {
                 traverseAndAugmentNodes(node.children);
@@ -42,8 +42,8 @@ function processSpanForClient(rawSpan: AnalyzedSpan): ProcessedAnalyzedSpan {
 
     return {
         ...rawSpan,
-        cardPalettes: new Map(Object.entries(rawSpan.cardPalettes)),
-        allCardsSet: new Set(rawSpan.containingCards),
+        documentPalettes: new Map(Object.entries(rawSpan.documentPalettes)),
+        allDocumentsSet: new Set(rawSpan.containingDocuments),
     };
 }
 

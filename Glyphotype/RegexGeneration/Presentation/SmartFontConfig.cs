@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// Central, easily-tweakable font family for formatted regex output, applied to the whole block. There is

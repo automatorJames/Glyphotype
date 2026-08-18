@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// Turns the raw, unfiltered brick sequence produced by walking a <see cref="RegexNode"/> graph into the
@@ -11,11 +11,11 @@ namespace MTGPlexer.RegexGeneration.Presentation;
 internal class RegexBrickFormattingPipeline
 {
     readonly RegexGraph _regexGraph;
-    readonly TokenOccurrenceSummary _summary;
+    readonly GlyphOccurrenceSummary _summary;
     readonly EnumSectionBuilder _enumSectionBuilder = new();
     readonly DynamicSectionBuilder _dynamicSectionBuilder = new();
 
-    public RegexBrickFormattingPipeline(RegexGraph regexGraph, TokenOccurrenceSummary summary)
+    public RegexBrickFormattingPipeline(RegexGraph regexGraph, GlyphOccurrenceSummary summary)
     {
         _regexGraph = regexGraph;
         _summary = summary;
@@ -64,7 +64,7 @@ internal class RegexBrickFormattingPipeline
         bricks
             .Where(x => x is not RegexBrickValue)
             .Where(x => x is not RegexBrickJoiner joiner || joiner.NamedGroupParent is not EnumNode)
-            .Where(x => x.NamedGroupParent is not DynamicTokenNode || (x.Parent is not TextNode && x is not RegexBrickJoiner))
+            .Where(x => x.NamedGroupParent is not DynamicGlyphNode || (x.Parent is not TextNode && x is not RegexBrickJoiner))
             .ToList();
 
     /// <summary>
@@ -89,7 +89,7 @@ internal class RegexBrickFormattingPipeline
             return;
         }
 
-        if (groupOpen.NamedGroupParent is DynamicTokenNode dynamicNode)
+        if (groupOpen.NamedGroupParent is DynamicGlyphNode dynamicNode)
         {
             var dynamicSummary = _summary.DynamicCaptureSummaries[dynamicNode.FullyQualifiedName];
             result.AddRange(_dynamicSectionBuilder.Build(dynamicNode, allBricks, dynamicSummary, includeSupplementalLines));

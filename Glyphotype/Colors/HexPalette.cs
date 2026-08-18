@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.Colors;
+﻿namespace Glyphotype.Colors;
 
 public record HexPalette
 (

@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.Attributes;
+﻿namespace Glyphotype.Attributes;
 
 public class ColorAttribute(string hexValue) : Attribute
 {

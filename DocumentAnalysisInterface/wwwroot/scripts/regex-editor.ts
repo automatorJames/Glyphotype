@@ -146,7 +146,7 @@ class RegexEditor {
                 const argsRaw = element.getAttribute('data-args');
                 raw.push({
                     text: element.textContent || "",
-                    id: element.getAttribute('data-snippet-id'),
+                    id: element.getAttribute('data-nib-id'),
                     isPill: true,
                     typeName: element.getAttribute('data-type-name'),
                     methodName: element.getAttribute('data-method-name'),
@@ -183,7 +183,7 @@ class RegexEditor {
         if (frag.methodName) span.setAttribute('data-method-name', frag.methodName);
         if (frag.args) span.setAttribute('data-args', JSON.stringify(frag.args));
 
-        span.setAttribute('data-snippet-id', frag.id || `pill-${Math.random().toString(36).slice(2, 11)}`);
+        span.setAttribute('data-nib-id', frag.id || `pill-${Math.random().toString(36).slice(2, 11)}`);
         span.textContent = displayLabel;
         return span;
     }
@@ -306,8 +306,8 @@ class RegexEditor {
         if (token && this.dotNetRef) {
             e.preventDefault();
             const typeName = token.getAttribute('data-type-name') || "";
-            const snippetId = token.getAttribute('data-snippet-id') || "";
-            this.dotNetRef.invokeMethodAsync('OpenPillMenu', typeName, snippetId, e.clientX, e.clientY);
+            const nibId = token.getAttribute('data-nib-id') || "";
+            this.dotNetRef.invokeMethodAsync('OpenPillMenu', typeName, nibId, e.clientX, e.clientY);
         }
     };
 

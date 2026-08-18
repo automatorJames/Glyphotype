@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph.Bricks;
+﻿namespace Glyphotype.RegexGeneration.Graph.Bricks;
 
 /// <summary>
 /// One atomic piece of a compiled regex, tied back to the <see cref="RegexNode"/> that produced it.

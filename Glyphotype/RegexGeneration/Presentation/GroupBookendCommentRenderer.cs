@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// Renders the comment-column span sequence for a group open/close brick: a corner glyph, a padding
@@ -9,12 +9,12 @@ namespace MTGPlexer.RegexGeneration.Presentation;
 /// </summary>
 internal class GroupBookendCommentRenderer
 {
-    readonly Func<RegexBrick, string, TokenRegexSpanKind?, SmartSpan> _spanFactory;
+    readonly Func<RegexBrick, string, RegexSpanKind?, SmartSpan> _spanFactory;
     readonly int _maxCommentLength;
 
     /// <param name="spanFactory">Builds a colored <see cref="SmartSpan"/> for a brick's text and (optional) span role, using the renderer's palette lookup.</param>
     /// <param name="maxCommentLength">The shared comment-column width every line's box must fit within, from <see cref="CommentBoxMetrics"/>.</param>
-    public GroupBookendCommentRenderer(Func<RegexBrick, string, TokenRegexSpanKind?, SmartSpan> spanFactory, int maxCommentLength)
+    public GroupBookendCommentRenderer(Func<RegexBrick, string, RegexSpanKind?, SmartSpan> spanFactory, int maxCommentLength)
     {
         _spanFactory = spanFactory;
         _maxCommentLength = maxCommentLength;
@@ -42,28 +42,28 @@ internal class GroupBookendCommentRenderer
             })
             .ToList();
 
-        var paddingSpan = _spanFactory(brick, paddingLine, TokenRegexSpanKind.CommentGroupBorderWall);
+        var paddingSpan = _spanFactory(brick, paddingLine, RegexSpanKind.CommentGroupBorderWall);
 
-        List<SmartSpan> spans = [_spanFactory(brick, layout.StartCorner.ToString(), TokenRegexSpanKind.CommentGroupBorderWall)];
+        List<SmartSpan> spans = [_spanFactory(brick, layout.StartCorner.ToString(), RegexSpanKind.CommentGroupBorderWall)];
         spans.AddRange(layout.CommentBeforePadding ? [.. commentSpans, paddingSpan] : [paddingSpan, .. commentSpans]);
-        spans.Add(_spanFactory(brick, layout.EndCorner.ToString(), TokenRegexSpanKind.CommentGroupBorderWall));
+        spans.Add(_spanFactory(brick, layout.EndCorner.ToString(), RegexSpanKind.CommentGroupBorderWall));
 
         return spans;
     }
 
     /// <summary>The role-tagged text pieces making up a bookend's comment: an open brick's type label (plus disambiguator, if any), or a close brick's name (plus quantifier reminder, if any).</summary>
-    static (string Text, TokenRegexSpanKind Kind)[] GetCommentSegments(RegexBrickGroupBookend brick) => brick switch
+    static (string Text, RegexSpanKind Kind)[] GetCommentSegments(RegexBrickGroupBookend brick) => brick switch
     {
         RegexBrickGroupOpen open => BuildSegments(
-            (open.TypeLabel, TokenRegexSpanKind.CommentGroupOpenHeaderText),
-            (open.TypeDisambiguator, TokenRegexSpanKind.CommentGroupOpenHeaderDisambiguator)),
+            (open.TypeLabel, RegexSpanKind.CommentGroupOpenHeaderText),
+            (open.TypeDisambiguator, RegexSpanKind.CommentGroupOpenHeaderDisambiguator)),
         RegexBrickGroupClose close => BuildSegments(
-            (close.NameText, TokenRegexSpanKind.CommentGroupFooterText),
-            (close.QuantifierReminder, TokenRegexSpanKind.CommentGroupFooterQuantifierReminder)),
+            (close.NameText, RegexSpanKind.CommentGroupFooterText),
+            (close.QuantifierReminder, RegexSpanKind.CommentGroupFooterQuantifierReminder)),
         _ => throw new ArgumentOutOfRangeException(nameof(brick), brick, $"Unhandled {nameof(RegexBrickGroupBookend)} subtype")
     };
 
-    static (string, TokenRegexSpanKind)[] BuildSegments(params (string Text, TokenRegexSpanKind Kind)[] segments) =>
+    static (string, RegexSpanKind)[] BuildSegments(params (string Text, RegexSpanKind Kind)[] segments) =>
         segments.Where(x => !string.IsNullOrEmpty(x.Text)).ToArray();
 
     static (char StartCorner, char EndCorner, bool CommentBeforePadding) GetLayout(RegexBrickGroupBookend brick, BoxCharSet boxChars) => brick switch

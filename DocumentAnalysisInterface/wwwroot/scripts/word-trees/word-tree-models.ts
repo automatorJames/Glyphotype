@@ -16,11 +16,11 @@ export interface AdjacencyNode {
     id: string;
     text: string;
     spanPalettes: { [startIndex: number]: DeterministicPalette } | null;
-    sourceOccurrenceCardNames: string[];
+    sourceOccurrenceDocumentNames: string[];
     children: AdjacencyNode[];
 
     // --- Properties added by Client ---
-    sourceKeysSet?: Set<string>; // For efficient lookups (Set of CardNames)
+    sourceKeysSet?: Set<string>; // For efficient lookups (Set of DocumentNames)
     dynamicHeight: number;
     wrappedLines: string[];
     lineHeight: number;
@@ -35,17 +35,17 @@ export interface AnalyzedSpan {
     text: string;
     precedingAdjacencies: AdjacencyNode[];
     followingAdjacencies: AdjacencyNode[];
-    cardPalettes: { [cardName: string]: DeterministicPalette };
-    containingCards: string[];
+    documentPalettes: { [documentName: string]: DeterministicPalette };
+    containingDocuments: string[];
 }
 
 /**
  * This interface represents the fully processed, in-memory data structure
  * optimized for rendering. It uses Map and Set for efficient lookups.
  */
-export interface ProcessedAnalyzedSpan extends Omit<AnalyzedSpan, 'cardPalettes'> {
-    cardPalettes: Map<string, DeterministicPalette>;
-    allCardsSet: Set<string>;
+export interface ProcessedAnalyzedSpan extends Omit<AnalyzedSpan, 'documentPalettes'> {
+    documentPalettes: Map<string, DeterministicPalette>;
+    allDocumentsSet: Set<string>;
 }
 
 /**

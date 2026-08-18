@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics;
 
-namespace MTGPlexer;
+namespace Glyphotype;
 
 public static class Extensions
 {

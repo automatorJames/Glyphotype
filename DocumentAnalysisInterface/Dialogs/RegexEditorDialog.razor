@@ -1,6 +1,6 @@
-﻿@using MTGPlexer.RegexGeneration.Graph
-@using MTGPlexer.TokenEditor
-@using MTGPlexer.TokenUnitPrimitives
+﻿@using Glyphotype.RegexGeneration.Graph
+@using Glyphotype.GlyphEditor
+@using Glyphotype.GlyphPrimitives
 @inject IJSRuntime JsRuntime
 @implements IAsyncDisposable
 
@@ -14,13 +14,13 @@
         <div style="display: flex; flex-direction: column; gap: 16px;">
             <div class="line-text-container">
                 <div class="text-layer-back">
-                    @foreach (var segment in _editorTokenUnit.TextRuns)
+                    @foreach (var segment in _editorGlyph.TextRuns)
                     {
                         <span class="highlight-token @segment.UnderlineClass">@segment.Text</span>
                     }
                 </div>
                 <div class="text-layer-front">
-                    @foreach (var segment in _editorTokenUnit.TextRuns)
+                    @foreach (var segment in _editorGlyph.TextRuns)
                     {
                         <span style="color: @segment.Color">@segment.Text</span>
                     }
@@ -66,7 +66,7 @@
                         <div>
                             <div class="small-box-label right">Rendered regex</div>
                             <div class="rendered-regex-box">
-                                <pre>@foreach(var segment in _editorTokenUnit.RegexRuns) {
+                                <pre>@foreach(var segment in _editorGlyph.RegexRuns) {
                                 <span style=@($"color: {segment.Color}")>@segment.Text</span>
                                                                                                                                 }
 </pre>
@@ -99,7 +99,7 @@
                                 <div class="small-box-label right">C# class preview</div>
                             </div>
                             <div class="rendered-regex-box">
-                                <pre class="c-sharp">@(new MarkupString(_editorTokenUnit.ClassStringForDisplayingHtml))</pre>
+                                <pre class="c-sharp">@(new MarkupString(_editorGlyph.ClassStringForDisplayingHtml))</pre>
                             </div>
                         </div>
                     </div>
@@ -112,7 +112,7 @@
             <div class="pill-context-menu-shield" @onclick="CloseContextMenu" @oncontextmenu:preventDefault @oncontextmenu="CloseContextMenu"></div>
             <div class="pill-context-menu" style="position:fixed; left:@(_menuX)px; top:@(_menuY)px; z-index:2001;">
                 <div class="pill-context-menu-header">@_targetPillTypeName</div>
-                @foreach (var action in SnippetContextAction.GetSnippetContextOptions(_targetPropertySnippet))
+                @foreach (var action in NibContextAction.GetNibContextOptions(_targetPropertyNib))
                 {
                     @if (action.AddSectionBreak)
                     {

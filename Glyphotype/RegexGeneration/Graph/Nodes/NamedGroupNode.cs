@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace MTGPlexer.RegexGeneration.Graph.Nodes;
+namespace Glyphotype.RegexGeneration.Graph.Nodes;
 
 /// <summary>
 /// A node that renders as its own named capture group (e.g. <c>(?&lt;name&gt;...)</c>), and knows how to
@@ -21,7 +21,7 @@ public abstract class NamedGroupNode : GroupNode
     public abstract CaptureNodeKind NodeKind { get; }
 
     public override Quantifier? Quantifier =>
-        Navigation.IsList ? MTGPlexer.Quantifier.AnyNumber
+        Navigation.IsList ? Glyphotype.Quantifier.AnyNumber
         : base.Quantifier;
 
     /// <summary>True when this node's regex must come from one or more <see cref="RegexPatternAttribute"/>-declared patterns rather than falling back to <see cref="DefaultPattern"/>.</summary>
@@ -63,7 +63,7 @@ public abstract class NamedGroupNode : GroupNode
 
     /// <summary>Builds this group's closing brick (e.g. <c>)</c> or <c>)*</c>). Display comment text is assigned later by the Presentation layer.</summary>
     protected RegexBrickGroupClose GetGroupCloseBrick() =>
-        new(parentNode: this, quantifier: Navigation.IsOptional ? MTGPlexer.Quantifier.Optional : Quantifier);
+        new(parentNode: this, quantifier: Navigation.IsOptional ? Glyphotype.Quantifier.Optional : Quantifier);
 
     private void EnsureChildren()
     {
@@ -77,7 +77,7 @@ public abstract class NamedGroupNode : GroupNode
 
     /// <summary>
     /// Populates this node's children. The default implementation adds one <see cref="TerminalRegexNode"/>
-    /// per declared/default pattern; subclasses that reflect over a type's properties (e.g. <see cref="TokenUnitNode"/>, <see cref="EnumNode"/>) override this instead.
+    /// per declared/default pattern; subclasses that reflect over a type's properties (e.g. <see cref="GlyphNode"/>, <see cref="EnumNode"/>) override this instead.
     /// </summary>
     protected virtual void AddReflectedChildren(List<RegexNode> children)
     {
@@ -111,7 +111,7 @@ public abstract class NamedGroupNode : GroupNode
         {
             var child = Children[i];
             child.AppendRegexBricks(collector);
-            var joiner = Navigation.TokenTypeConfiguration?.ChildJoiner ?? ChildJoiner ?? Joiner.None;
+            var joiner = Navigation.GlyphTypeConfiguration?.ChildJoiner ?? ChildJoiner ?? Joiner.None;
 
             bool shouldAddJoiner =
                 i < Children.Count - 1

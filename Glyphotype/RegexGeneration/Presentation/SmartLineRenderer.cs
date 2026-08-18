@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// Renders an already-formatted brick sequence (see <see cref="RegexBrickFormattingPipeline"/>) into
@@ -6,7 +6,7 @@ namespace MTGPlexer.RegexGeneration.Presentation;
 /// comment. Delegates group-box corner/padding-line rendering to <see cref="GroupBookendCommentRenderer"/>
 /// and nested-wall bookkeeping to <see cref="GroupWallSpanTracker"/>; this class owns per-line assembly,
 /// named-group palette lookup (the coloring fallback for bricks with no more specific role), and classifying
-/// bricks into the <see cref="TokenRegexSpanKind"/> roles that <see cref="SmartSpanControlPanel"/> knows how
+/// bricks into the <see cref="RegexSpanKind"/> roles that <see cref="SmartSpanControlPanel"/> knows how
 /// to color. Replaces what used to be the monolithic <c>SmartLineFactory</c>.
 /// </summary>
 public class SmartLineRenderer
@@ -89,14 +89,14 @@ public class SmartLineRenderer
         {
             return
             [
-                SpanFromBrick(brick, indent + member.JoinerRegexFormatted, TokenRegexSpanKind.RegexEnumMemberJoiner),
-                SpanFromBrick(brick, member.MemberRegexFormatted + trailingPad, TokenRegexSpanKind.RegexEnumMember),
+                SpanFromBrick(brick, indent + member.JoinerRegexFormatted, RegexSpanKind.RegexEnumMemberJoiner),
+                SpanFromBrick(brick, member.MemberRegexFormatted + trailingPad, RegexSpanKind.RegexEnumMember),
             ];
         }
 
         if (brick is RegexBrickJoiner)
         {
-            var kind = brick.RegexFormatted == "[ ]" ? TokenRegexSpanKind.RegexConnectiveSpace : TokenRegexSpanKind.RegexJoiner;
+            var kind = brick.RegexFormatted == "[ ]" ? RegexSpanKind.RegexConnectiveSpace : RegexSpanKind.RegexJoiner;
             return [SpanFromBrick(brick, indented + trailingPad, kind)];
         }
 
@@ -108,7 +108,7 @@ public class SmartLineRenderer
 
     /// <summary>
     /// Splits a literal-match brick's text into alternating word/space-run spans, so plain spaces embedded
-    /// in a multi-word literal (e.g. "until end of turn") get the same <see cref="TokenRegexSpanKind.RegexConnectiveSpace"/>
+    /// in a multi-word literal (e.g. "until end of turn") get the same <see cref="RegexSpanKind.RegexConnectiveSpace"/>
     /// treatment as a dedicated "[ ]" joiner brick — there's no strongly-typed node for "the space in the
     /// middle of a literal phrase", so this isolates it with a regex split instead.
     /// </summary>
@@ -117,7 +117,7 @@ public class SmartLineRenderer
         var text = brick.RegexFormatted;
 
         if (text == "[ ]")
-            return [SpanFromBrick(brick, indent + text + trailingPad, TokenRegexSpanKind.RegexConnectiveSpace)];
+            return [SpanFromBrick(brick, indent + text + trailingPad, RegexSpanKind.RegexConnectiveSpace)];
 
         var fragments = _spaceRunPattern.Split(text).Where(x => x.Length > 0).ToList();
 
@@ -129,7 +129,7 @@ public class SmartLineRenderer
         for (int i = 0; i < fragments.Count; i++)
         {
             var fragment = fragments[i];
-            var kind = fragment.Trim().Length == 0 ? TokenRegexSpanKind.RegexConnectiveSpace : TokenRegexSpanKind.RegexLiteralMatch;
+            var kind = fragment.Trim().Length == 0 ? RegexSpanKind.RegexConnectiveSpace : RegexSpanKind.RegexLiteralMatch;
             var prefix = i == 0 ? indent : "";
             var suffix = i == fragments.Count - 1 ? trailingPad : "";
             spans.Add(SpanFromBrick(brick, prefix + fragment + suffix, kind));
@@ -139,7 +139,7 @@ public class SmartLineRenderer
     }
 
     SmartSpan BuildCommentSeparatorSpan(RegexBrick brick) =>
-        new(SmartRegexStaticRules.CommentBorderLineWithBuffer, "", ResolveRolePalette(brick, TokenRegexSpanKind.RegexCommentSeparator), TokenRegexSpanKind.RegexCommentSeparator);
+        new(SmartRegexStaticRules.CommentBorderLineWithBuffer, "", ResolveRolePalette(brick, RegexSpanKind.RegexCommentSeparator), RegexSpanKind.RegexCommentSeparator);
 
     /// <summary>The comment-column spans for a brick: enclosing left walls, the comment content itself, then mirrored right walls.</summary>
     List<SmartSpan> BuildCommentSpans(RegexBrick brick)
@@ -172,15 +172,15 @@ public class SmartLineRenderer
         var (content, kind) = brick switch
         {
             RegexBrickOmittedCount =>
-                (SmartRegexStaticRules.CenterPad(brick.CommentFormatted, availableWidth), (TokenRegexSpanKind?)TokenRegexSpanKind.CommentOmittedCount),
+                (SmartRegexStaticRules.CenterPad(brick.CommentFormatted, availableWidth), (RegexSpanKind?)RegexSpanKind.CommentOmittedCount),
             RegexBrickSynonymSectionFooter =>
-                (brick.CommentFormatted.PadRight(availableWidth, RegexBrickSynonymSectionFooter.DividerChar), (TokenRegexSpanKind?)TokenRegexSpanKind.CommentEnumMemberSynonymFooter),
+                (brick.CommentFormatted.PadRight(availableWidth, RegexBrickSynonymSectionFooter.DividerChar), (RegexSpanKind?)RegexSpanKind.CommentEnumMemberSynonymFooter),
             RegexBrickJoiner =>
-                (brick.CommentFormatted.PadRight(availableWidth), (TokenRegexSpanKind?)TokenRegexSpanKind.CommentJoiner),
+                (brick.CommentFormatted.PadRight(availableWidth), (RegexSpanKind?)RegexSpanKind.CommentJoiner),
             _ when brick.Parent is TextNode =>
-                (brick.CommentFormatted.PadRight(availableWidth), (TokenRegexSpanKind?)TokenRegexSpanKind.CommentLiteralMatch),
+                (brick.CommentFormatted.PadRight(availableWidth), (RegexSpanKind?)RegexSpanKind.CommentLiteralMatch),
             _ =>
-                (brick.CommentFormatted.PadRight(availableWidth), (TokenRegexSpanKind?)null),
+                (brick.CommentFormatted.PadRight(availableWidth), (RegexSpanKind?)null),
         };
 
         return [SpanFromBrick(brick, content, kind)];
@@ -193,8 +193,8 @@ public class SmartLineRenderer
 
         return
         [
-            SpanFromBrick(brick, leftPad + nameCommentFormatted, TokenRegexSpanKind.CommentEnumMemberName),
-            SpanFromBrick(brick, countCommentFormatted + rightPad, TokenRegexSpanKind.CommentEnumMemberOccurrenceCount),
+            SpanFromBrick(brick, leftPad + nameCommentFormatted, RegexSpanKind.CommentEnumMemberName),
+            SpanFromBrick(brick, countCommentFormatted + rightPad, RegexSpanKind.CommentEnumMemberOccurrenceCount),
         ];
     }
 
@@ -202,23 +202,23 @@ public class SmartLineRenderer
     {
         var boxChars = SmartRegexStaticRules.GetBoxCharsForBookendBrick(groupOpen);
         var wall = $"{boxChars.Vertical}{string.Empty.PadLeft(SmartRegexStaticRules.GroupWallInnerBuffer)}";
-        return SpanFromBrick(groupOpen, wall, TokenRegexSpanKind.CommentGroupBorderWall);
+        return SpanFromBrick(groupOpen, wall, RegexSpanKind.CommentGroupBorderWall);
     }
 
     /// <summary>Builds one colored span for <paramref name="brick"/>. With no <paramref name="kind"/>, falls back to the brick's enclosing named group's rainbow color (the older, coarser-grained coloring); with a <paramref name="kind"/>, colors it via <see cref="SmartSpanControlPanel"/> instead.</summary>
-    SmartSpan SpanFromBrick(RegexBrick brick, string content, TokenRegexSpanKind? kind = null) =>
+    SmartSpan SpanFromBrick(RegexBrick brick, string content, RegexSpanKind? kind = null) =>
         new(content, brick.FullyQualifiedName, ResolvePalette(brick, kind), kind);
 
     /// <summary>
     /// Resolves the palette for a role-tagged span: the role's saturation/brightness knobs, applied to this
     /// brick's own positional rainbow hue — see <see cref="SmartSpanControlPanel"/>.
     /// </summary>
-    SpanStylePalette ResolveRolePalette(RegexBrick brick, TokenRegexSpanKind kind) =>
+    SpanStylePalette ResolveRolePalette(RegexBrick brick, RegexSpanKind kind) =>
         SmartSpanControlPanel.Resolve(
             kind,
             _namedGroupHueDegrees[brick.NamedGroupParent],
             forceGrayscale: _namedGroupIsGrayscale[brick.NamedGroupParent]);
 
-    SpanStylePalette ResolvePalette(RegexBrick brick, TokenRegexSpanKind? kind) =>
+    SpanStylePalette ResolvePalette(RegexBrick brick, RegexSpanKind? kind) =>
         kind is { } concreteKind ? ResolveRolePalette(brick, concreteKind) : _namedGroupPalettes[brick.NamedGroupParent];
 }

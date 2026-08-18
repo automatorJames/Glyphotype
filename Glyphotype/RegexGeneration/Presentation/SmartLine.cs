@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>One rendered line of formatted output: a regex column followed by a colored, box-drawn comment, both broken into <see cref="SmartSpan"/>s.</summary>
 public class SmartLine

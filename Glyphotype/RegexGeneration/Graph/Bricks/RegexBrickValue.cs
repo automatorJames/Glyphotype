@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Graph.Bricks;
+namespace Glyphotype.RegexGeneration.Graph.Bricks;
 
 /// <summary>A brick that matches one specific scalar value, e.g. a single enum member's regex pattern.</summary>
 public class RegexBrickValue : RegexBrick

@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using System.ComponentModel;
 
-namespace MTGPlexer.Colors;
+namespace Glyphotype.Colors;
 
 /// <summary>
 /// Centralized source of <see cref="HexPalette"/>s: equidistant-hue rainbow sets (positional, by type, or by
@@ -43,16 +43,16 @@ public static class DeterministicPalette
     /// <summary>Builds the full type-to-palette map: types carrying a <see cref="ColorAttribute"/> get that fixed color, then every remaining registered token type gets an equidistant rainbow hue, hash-ordered for stability.</summary>
     static Dictionary<Type, HexPalette> GetTypePaletteSet()
     {
-        var allTokenTypes = TokenTypeRegistry.GetAllTypesExhaustive()
+        var allGlyphTypes = GlyphTypeRegistry.GetAllTypesExhaustive()
             .OrderBy(x => GetDeterministicHash(x.Name))
             .ToList();
 
-        var explicitlyColoredTypes = allTokenTypes
+        var explicitlyColoredTypes = allGlyphTypes
             .Select(t => (Type: t, Attribute: t.GetCustomAttribute<ColorAttribute>()))
             .Where(x => x.Attribute != null)
             .ToList();
 
-        var rainbowTypes = allTokenTypes.Except(explicitlyColoredTypes.Select(x => x.Type)).ToList();
+        var rainbowTypes = allGlyphTypes.Except(explicitlyColoredTypes.Select(x => x.Type)).ToList();
 
         var typePaletteSet = new Dictionary<Type, HexPalette>();
 

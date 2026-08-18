@@ -1,9 +1,9 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// A synthetic brick labeling a group of enum-member rows that all represent synonyms of the same member.
 /// Its comment is a "Name : count" pair split the same way a standalone <see cref="RegexBrickValue"/> row's
-/// is, so both render with the same <see cref="TokenRegexSpanKind.CommentEnumMemberName"/>/<see cref="TokenRegexSpanKind.CommentEnumMemberOccurrenceCount"/>
+/// is, so both render with the same <see cref="RegexSpanKind.CommentEnumMemberName"/>/<see cref="RegexSpanKind.CommentEnumMemberOccurrenceCount"/>
 /// treatment rather than a distinct one.
 /// </summary>
 public class RegexBrickSynonymSectionHeader : RegexBrick

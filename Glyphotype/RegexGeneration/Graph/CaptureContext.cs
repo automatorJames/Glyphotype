@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph;
+﻿namespace Glyphotype.RegexGeneration.Graph;
 
 public class CaptureContext
 {
@@ -9,7 +9,7 @@ public class CaptureContext
     public string SourceText { get; }
     public string FullMatch { get; }
 
-    public CaptureContext(TokenUnitNode rootNode, Match match, string sourceText)
+    public CaptureContext(GlyphNode rootNode, Match match, string sourceText)
     {
         _captureDictionary = GetNamedGroupCaptures(match);
 

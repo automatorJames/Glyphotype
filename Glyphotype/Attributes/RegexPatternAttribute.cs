@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.Attributes;
+﻿namespace Glyphotype.Attributes;
 
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Property | AttributeTargets.Field, AllowMultiple = false)]
 public class RegexPatternAttribute : Attribute

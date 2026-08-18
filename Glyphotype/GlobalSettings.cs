@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer;
+﻿namespace Glyphotype;
 
 public class GlobalSettings
 {

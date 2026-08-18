@@ -1,8 +1,8 @@
-﻿namespace MTGPlexer.RegexGeneration.Graph.Nodes;
+﻿namespace Glyphotype.RegexGeneration.Graph.Nodes;
 
 /// <summary>
-/// A node in the tree that mirrors a <see cref="TokenUnit"/> type's declared structure (its snippets,
-/// its properties, and their own nested <see cref="TokenUnit"/>/enum/primitive types). Walking this tree
+/// A node in the tree that mirrors a <see cref="Glyph"/> type's declared structure (its nibs,
+/// its properties, and their own nested <see cref="Glyph"/>/enum/primitive types). Walking this tree
 /// via <see cref="AppendRegexBricks"/> produces the flat <see cref="RegexBrick"/> sequence that compiles
 /// into the type's matching regex.
 /// </summary>

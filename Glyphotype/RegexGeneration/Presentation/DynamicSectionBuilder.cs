@@ -1,9 +1,9 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>
 /// Builds the bricks that represent one dynamic group's resolved captures once formatting reaches that
 /// group's opening brick: for each type resolved at runtime, a container bookended and commented the same
-/// way any other nested <see cref="TokenUnit"/> group is, wrapping that type's own bricks — built from the
+/// way any other nested <see cref="Glyph"/> group is, wrapping that type's own bricks — built from the
 /// actual hydrated instances captured as that type, via the same <see cref="RegexBrickFormattingPipeline"/>
 /// every type's own page uses, then depth-shifted to sit one level inside the container. Because these are
 /// real bricks spliced into the outer sequence (not independently pre-rendered text), they share the outer
@@ -16,7 +16,7 @@ namespace MTGPlexer.RegexGeneration.Presentation;
 internal class DynamicSectionBuilder
 {
     /// <summary>Builds the full ordered sequence of embedded resolved-type sections for <paramref name="dynamicNode"/>.</summary>
-    public List<RegexBrick> Build(DynamicTokenNode dynamicNode, List<RegexBrick> allBricks, DynamicCaptureTraceSummary dynamicSummary, bool includeSupplementalLines)
+    public List<RegexBrick> Build(DynamicGlyphNode dynamicNode, List<RegexBrick> allBricks, DynamicCaptureTraceSummary dynamicSummary, bool includeSupplementalLines)
     {
         if (dynamicSummary.ResolvedTypeCaptureUnits.Count == 0)
             return BuildFallbackBricks(dynamicNode, allBricks);
@@ -29,7 +29,7 @@ internal class DynamicSectionBuilder
 
         for (int i = 0; i < typeGroups.Count; i++)
         {
-            var (type, tokenUnits) = typeGroups[i];
+            var (type, glyphs) = typeGroups[i];
 
             if (i > 0)
             {
@@ -42,14 +42,14 @@ internal class DynamicSectionBuilder
                     bricks.Add(new RegexBrickBlank(dynamicNode));
             }
 
-            bricks.AddRange(BuildResolvedTypeContainerBricks(dynamicNode, type, tokenUnits, includeSupplementalLines));
+            bricks.AddRange(BuildResolvedTypeContainerBricks(dynamicNode, type, glyphs, includeSupplementalLines));
         }
 
         return bricks;
     }
 
     /// <summary>A pipe joiner between two resolved types' containers, one level inside <paramref name="dynamicNode"/> — each is a sibling alternative of what this capture could resolve to.</summary>
-    static RegexBrickJoiner BuildPipeJoiner(DynamicTokenNode dynamicNode)
+    static RegexBrickJoiner BuildPipeJoiner(DynamicGlyphNode dynamicNode)
     {
         var joiner = new RegexBrickJoiner(dynamicNode, Joiner.Pipe);
         BrickCommentResolver.Apply(joiner);
@@ -60,7 +60,7 @@ internal class DynamicSectionBuilder
     /// The group's raw, graph-produced bricks (its literal-match pattern and any inter-pattern joiners),
     /// with their display comments resolved, used when there's no captured data to summarize instead.
     /// </summary>
-    static List<RegexBrick> BuildFallbackBricks(DynamicTokenNode dynamicNode, List<RegexBrick> allBricks)
+    static List<RegexBrick> BuildFallbackBricks(DynamicGlyphNode dynamicNode, List<RegexBrick> allBricks)
     {
         var rawBricks = allBricks
             .Where(x => x.NamedGroupParent == dynamicNode && (x.Parent is TextNode || x is RegexBrickJoiner))
@@ -80,9 +80,9 @@ internal class DynamicSectionBuilder
     /// type's own root as its coloring identity, so it reads (and colors) as a real nested group rather than
     /// as more of the enclosing dynamic group.
     /// </summary>
-    static List<RegexBrick> BuildResolvedTypeContainerBricks(DynamicTokenNode dynamicNode, Type resolvedType, List<TokenUnit> tokenUnits, bool includeSupplementalLines)
+    static List<RegexBrick> BuildResolvedTypeContainerBricks(DynamicGlyphNode dynamicNode, Type resolvedType, List<Glyph> glyphs, bool includeSupplementalLines)
     {
-        var resolvedGraph = TokenTypeRegistry.RegexGraphs[resolvedType];
+        var resolvedGraph = GlyphTypeRegistry.RegexGraphs[resolvedType];
         var containerDepth = dynamicNode.Lineage.OfType<NamedGroupNode>().Count(x => !x.IsTransparentRoot);
         var typeLabel = CaptureNodeKind.Token.ToString().ToFriendlyCase(TitleDisplayOption.Lower);
         var friendlyName = resolvedType.Name.ToFriendlyCase();
@@ -103,7 +103,7 @@ internal class DynamicSectionBuilder
             bookend.OverrideNamedGroupParent(resolvedGraph.RootNode);
         }
 
-        var content = RenderResolvedType(resolvedGraph, tokenUnits, includeSupplementalLines);
+        var content = RenderResolvedType(resolvedGraph, glyphs, includeSupplementalLines);
         var resolvedRootFullyQualifiedName = resolvedGraph.RootNode.FullyQualifiedName;
 
         foreach (var brick in content)
@@ -120,9 +120,9 @@ internal class DynamicSectionBuilder
     /// <see cref="RegexBrickFormattingPipeline"/> every registered type's own page runs — without rendering
     /// them yet, so they can be depth-shifted and spliced into the outer sequence for one shared render pass.
     /// </summary>
-    static List<RegexBrick> RenderResolvedType(RegexGraph resolvedGraph, List<TokenUnit> tokenUnits, bool includeSupplementalLines)
+    static List<RegexBrick> RenderResolvedType(RegexGraph resolvedGraph, List<Glyph> glyphs, bool includeSupplementalLines)
     {
-        var resolvedSummary = new TokenOccurrenceSummary(resolvedGraph.RootTokenUnitType, tokenUnits);
+        var resolvedSummary = new GlyphOccurrenceSummary(resolvedGraph.RootGlyphType, glyphs);
         var pipeline = new RegexBrickFormattingPipeline(resolvedGraph, resolvedSummary);
 
         return pipeline.Format(resolvedGraph.BuiltRegex.Bricks, includeSupplementalLines);

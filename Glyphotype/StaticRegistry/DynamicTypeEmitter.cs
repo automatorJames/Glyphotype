@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer.StaticRegistry;
+﻿namespace Glyphotype.StaticRegistry;
 
 using System;
 using System.Collections.Generic;
@@ -14,7 +14,7 @@ using System.Reflection.Emit;
 public static class DynamicTypeEmitter
 {
     private static readonly AssemblyBuilder _asmBuilder =
-        AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("DynamicTokenUnits"), AssemblyBuilderAccess.Run);
+        AssemblyBuilder.DefineDynamicAssembly(new AssemblyName("DynamicGlyphs"), AssemblyBuilderAccess.Run);
 
     private static readonly ModuleBuilder _moduleBuilder =
         _asmBuilder.DefineDynamicModule("MainModule");

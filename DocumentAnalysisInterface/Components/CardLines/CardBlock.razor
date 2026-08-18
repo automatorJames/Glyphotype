@@ -1,5 +1,5 @@
-﻿@using MTGPlexer.RegexGeneration.Graph
-@using MTGPlexer.TokenEditor
+﻿@using Glyphotype.RegexGeneration.Graph
+@using Glyphotype.GlyphEditor
 @inject DocumentCorpusAnalyzer CorpusAnalyzer
 @inject IJSRuntime JS
 
@@ -57,22 +57,22 @@
         StateHasChanged();
     }
 
-    async Task HandleDialogClose(EditorTokenUnit editorTokenUnit)
+    async Task HandleDialogClose(EditorGlyph editorGlyph)
     {
         _isDialogOpen = false;
 
-        if (editorTokenUnit != null)
+        if (editorGlyph != null)
         {
             ProcessedDocument = CorpusAnalyzer.ReprocessDocument(ProcessedDocument.Document);
             StateHasChanged();
 
             await Task.Yield();
 
-            if (editorTokenUnit.LineMetadata?.DataPath is string pathToHighlight)
+            if (editorGlyph.LineMetadata?.DataPath is string pathToHighlight)
                 await JS.InvokeVoidAsync("flashLineHighlight", pathToHighlight);
 
             if (_snackbar != null)
-                _ = _snackbar.Show(new MarkupString($"Added type <b>{editorTokenUnit.ClassName}</b>!"));
+                _ = _snackbar.Show(new MarkupString($"Added type <b>{editorGlyph.ClassName}</b>!"));
         }
         else
         {

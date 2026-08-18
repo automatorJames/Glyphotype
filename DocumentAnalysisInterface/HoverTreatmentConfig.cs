@@ -1,11 +1,11 @@
-using MTGPlexer.RegexGeneration.Presentation;
+using Glyphotype.RegexGeneration.Presentation;
 
-namespace CardAnalysisInterface;
+namespace DocumentAnalysisInterface;
 
 /// <summary>
 /// The single, centralized set of tuning knobs for hover-driven color treatment on any element
-/// rendered from a positional rainbow palette (<see cref="MTGPlexer.Colors.ColorKnobs"/> /
-/// <see cref="MTGPlexer.Colors.HexPalette"/>) — currently the type-expressions page's regex
+/// rendered from a positional rainbow palette (<see cref="Glyphotype.Colors.ColorKnobs"/> /
+/// <see cref="Glyphotype.Colors.HexPalette"/>) — currently the type-expressions page's regex
 /// spans and type-tree boxes (see type-regex.ts), and meant to be reused as-is by any future
 /// element of the same kind (e.g. a CardLines underline) rather than each inventing its own
 /// dim/fade/pop numbers. Covers: how dim an ancestor-of-target or unrelated element reads, how
@@ -29,8 +29,8 @@ public static class HoverTreatmentConfig
     /// type's lowlight treatment. Each element type may *additionally* swap toward its own
     /// darker/desaturated palette variant to keep its own hue visible while dimmed (a regex
     /// span swaps to its precomputed Lo color, a type-tree box to its Dark variant — see
-    /// <see cref="MTGPlexer.Colors.ColorKnobDefaults"/> and
-    /// <see cref="MTGPlexer.Colors.DeterministicPalette"/> respectively for how those colors
+    /// <see cref="Glyphotype.Colors.ColorKnobDefaults"/> and
+    /// <see cref="Glyphotype.Colors.DeterministicPalette"/> respectively for how those colors
     /// themselves are computed), but the "how dim" opacity itself is this one shared value.
     /// </summary>
     public const double LowlightOpacity = 0.35;
@@ -60,7 +60,7 @@ public static class HoverTreatmentConfig
     public const int OvershootSettleDurationMs = 1500;
 
     /// <summary>
-    /// <see cref="TokenRegexSpanKind"/>s that never participate in the hover highlight system at
+    /// <see cref="RegexSpanKind"/>s that never participate in the hover highlight system at
     /// all — a span tagged with one of these gets no <c>data-path</c>, so hovering it does
     /// nothing: no highlight, no lowlight of everything else, as if it weren't there. Currently
     /// excludes the structural "glue" of a formatted regex (joiners and literal-match text, both
@@ -68,12 +68,12 @@ public static class HoverTreatmentConfig
     /// them) — these rarely carry meaning worth cross-referencing against the type tree, and
     /// constantly triggering highlight state while passing over them would be noise.
     /// </summary>
-    public static readonly IReadOnlySet<TokenRegexSpanKind> NonInteractiveSpanKinds = new HashSet<TokenRegexSpanKind>
+    public static readonly IReadOnlySet<RegexSpanKind> NonInteractiveSpanKinds = new HashSet<RegexSpanKind>
     {
-        TokenRegexSpanKind.RegexJoiner,
-        TokenRegexSpanKind.CommentJoiner,
-        TokenRegexSpanKind.RegexLiteralMatch,
-        TokenRegexSpanKind.CommentLiteralMatch,
-        TokenRegexSpanKind.RegexConnectiveSpace,
+        RegexSpanKind.RegexJoiner,
+        RegexSpanKind.CommentJoiner,
+        RegexSpanKind.RegexLiteralMatch,
+        RegexSpanKind.CommentLiteralMatch,
+        RegexSpanKind.RegexConnectiveSpace,
     };
 }

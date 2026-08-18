@@ -1,4 +1,4 @@
-namespace MTGPlexer.RegexGeneration.Presentation;
+namespace Glyphotype.RegexGeneration.Presentation;
 
 /// <summary>A synthetic brick representing a blank separator line, inserted between logical sections of formatted output.</summary>
 public class RegexBrickBlank : RegexBrick

@@ -1,5 +1,5 @@
 ﻿
-namespace MTGPlexer.RegexGeneration.Graph.Bricks;
+namespace Glyphotype.RegexGeneration.Graph.Bricks;
 
 /// <summary>The opening brick of a named group, e.g. <c>(?&lt;name&gt;</c>.</summary>
 public class RegexBrickGroupOpen : RegexBrickGroupBookend

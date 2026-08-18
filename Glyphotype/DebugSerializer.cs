@@ -1,4 +1,4 @@
-﻿namespace MTGPlexer;
+﻿namespace Glyphotype;
 
 using System;
 using System.Collections.Generic;

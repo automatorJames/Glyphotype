@@ -8,7 +8,7 @@
     }
   },
   "profiles": {
-    "CardAnalysisInterface": {
+    "DocumentAnalysisInterface": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": true,

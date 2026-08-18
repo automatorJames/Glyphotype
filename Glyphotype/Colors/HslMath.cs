@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace MTGPlexer.Colors;
+namespace Glyphotype.Colors;
 
 /// <summary>Shared HSL/hex conversion math used by both <see cref="DeterministicPalette"/> (legacy positional/type palettes) and <see cref="SpanStylePalette"/> (per-role span colors).</summary>
 internal static class HslMath

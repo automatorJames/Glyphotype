@@ -1,7 +1,7 @@
-﻿namespace MTGPlexer.Attributes;
+﻿namespace Glyphotype.Attributes;
 
 [AttributeUsage(AttributeTargets.Enum)]
-public class OptionalPrefix(string prefixSnippet) : Attribute
+public class OptionalPrefix(string prefixNib) : Attribute
 {
-    public string PrefixSnippet { get; set; } = prefixSnippet;
+    public string PrefixNib { get; set; } = prefixNib;
 }

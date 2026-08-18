@@ -23,15 +23,15 @@
                             <span class="header-stat">Occurrences: @span.MaximalSpanOccurrenceCount</span>
                             <span class="header-stat">Word Count: @span.WordCount</span>
                         </div>
-                        <span style="width: 100px;">Card Names:</span>
-                        <div class="header-card-names">
-                            @foreach (var cardName in span.ContainingCards)
+                        <span style="width: 100px;">Document Names:</span>
+                        <div class="header-document-names">
+                            @foreach (var documentName in span.ContainingDocuments)
                             {
-                                var cardPalette = span.CardPalettes[cardName];
-                                <span class="card-name-item"
-                                      data-card-name="@cardName"
-                                      style="border-color: @cardPalette.Normal; --highlight-color: @cardPalette.Light; --sat-color: @cardPalette.Sat;">
-                                    @cardName
+                                var documentPalette = span.DocumentPalettes[documentName];
+                                <span class="document-name-item"
+                                      data-document-name="@documentName"
+                                      style="border-color: @documentPalette.Normal; --highlight-color: @documentPalette.Light; --sat-color: @documentPalette.Sat;">
+                                    @documentName
                                 </span>
                             }
                         </div>
@@ -97,8 +97,8 @@ else
         // todo: re-implement support for this switch if it's desired
         DigestedText corpus = RuntimeSettings.ShowOriginalText
             //? throw new NotImplementedException("Support for showing word trees from original text has been temporarily paused")
-            ? CorpusAnalyzer.DigestedTextWithCaptureTokens
-            : CorpusAnalyzer.DigestedTextWithCaptureTokens;
+            ? CorpusAnalyzer.DigestedTextWithCaptureGlyphs
+            : CorpusAnalyzer.DigestedTextWithCaptureGlyphs;
 
         var items = corpus.Spans
             .Where(x =>
