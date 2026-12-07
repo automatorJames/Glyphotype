@@ -17,6 +17,6 @@ public sealed class GrammarAgentPrompts
 
     [McpServerPrompt(Name = "grammar"), Description("Work on the grammar step by step: evaluate and apply glyphs, checking in as the app's settings say.")]
     public static string Grammar(
-        [Description("Anything for this session, e.g. \"from scratch\" or \"focus on triggers\".")] string instructions = null) =>
+        [Description("Anything for this session, e.g. \"from scratch\" or \"focus on weekdays\".")] string instructions = null) =>
         Instruction(instructions);
 }

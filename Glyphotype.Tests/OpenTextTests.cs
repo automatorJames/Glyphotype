@@ -14,11 +14,11 @@ public class OpenTextTests(CorpusFixture corpus)
 {
     [Theory]
     [InlineData("an?", false)]
-    [InlineData("cards?", false)]
+    [InlineData("apples?", false)]
     [InlineData("we (wash|dry) the dishes", false)]
     [InlineData("[ ]", false)]
     [InlineData(@"\.", false)]
-    [InlineData(@"\{t\}", false)]
+    [InlineData(@"\{h\}", false)]
     [InlineData("x{2}", false)]
     [InlineData(@"[^.]+", true)]
     [InlineData(@"\w+", true)]

@@ -1,8 +1,8 @@
 ﻿namespace Glyphotype.NibHelpers;
 
 /// <summary>
-/// A nib that may be plural (see <see cref="GlyphPrimitives.Glyph.Plural"/>): <c>Plural("card")</c> matches "card" and
-/// "cards", <c>Plural(Prop(CardType))</c> "creature" and "creatures". The engine matches it as <see cref="Inner"/>
+/// A nib that may be plural (see <see cref="GlyphPrimitives.Glyph.Plural"/>): <c>Plural("apple")</c> matches "apple" and
+/// "apples", <c>Plural(Prop(Animal))</c> "dog" and "dogs". The engine matches it as <see cref="Inner"/>
 /// followed by an <see cref="OptionalPluralNib"/> suffix.
 /// </summary>
 public record PluralNib : Nib

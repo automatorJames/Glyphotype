@@ -198,7 +198,7 @@ public class Tokenizer
     /// <summary>
     /// The glyph a <see cref="DynamicGlyph"/>'s captured text resolves to: the one glyph that matches all of
     /// <paramref name="text"/> under the whole-clause rule - otherwise whichever glyph the tokenizer tries first would
-    /// win, even one matching only a prefix ("untap" of "untap those creatures") - else, with the rule lifted (the text
+    /// win, even one matching only a prefix ("the dog" of "the dog sleeps") - else, with the rule lifted (the text
     /// is a fragment carved out of a clause, not a clause), the first glyph at its start, whose length the caller
     /// narrows the enclosing match to; else null, for text opening with something no glyph matches. Only the first
     /// glyph of a partial tokenization is ever read, so only that is found (see <see cref="MatchFirstGlyph"/>).

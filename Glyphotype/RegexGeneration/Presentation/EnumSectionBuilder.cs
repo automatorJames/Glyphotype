@@ -37,8 +37,8 @@ internal class EnumSectionBuilder
     /// How many captures each member pattern accounts for: each text a member captured goes to the first of that
     /// member's patterns matching all of it, as <see cref="EnumNode"/> reads a capture - or, should none, to its
     /// first pattern, so a member that occurred always has a pattern to show it by. Matched rather than looked up
-    /// by text, since a pattern is seldom the text it captures: <c>\{t\}</c> captures "{t}", and <c>deals?</c>
-    /// both "deal" and "deals".
+    /// by text, since a pattern is seldom the text it captures: <c>\{h\}</c> captures "{h}", and <c>sleeps?</c>
+    /// both "sleep" and "sleeps".
     /// </summary>
     static Dictionary<RegexBrickValue, int> CountPatternCaptures(IEnumerable<RegexBrickValue> memberBricks, EnumCaptureTraceSummary enumSummary)
     {

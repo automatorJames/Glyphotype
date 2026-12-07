@@ -15,12 +15,12 @@
 /// <item>A capture marked <see cref="ReferentAttribute"/> then becomes a referent for what follows - every
 /// <see cref="This"/> among them, the document's reference to itself (see <see cref="Nib.This"/>).</item>
 /// </list>
-/// Visiting a capture only after its contents is what keeps a phrase from being its own antecedent: in "creatures
-/// blocking or blocked by it", "it" is resolved before the phrase around it has been introduced.
+/// Visiting a capture only after its contents is what keeps a phrase from being its own antecedent: in "the dogs
+/// that follow it", "it" is resolved before the phrase around it has been introduced.
 /// </para>
 /// <para>
 /// Referents live as long as their line. A line is the unit a document's text is split into, and the one place
-/// all of a reference's context is guaranteed to be - for MTG, one ability.
+/// all of a reference's context is guaranteed to be - typically one sentence or clause.
 /// </para>
 /// <para>
 /// Resolution is part of tokenizing a line: <see cref="GlyphGrammar.Tokenize"/> runs it before returning, so every

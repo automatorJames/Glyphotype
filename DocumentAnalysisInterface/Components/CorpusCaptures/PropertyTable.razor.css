@@ -50,7 +50,7 @@
         text-underline-offset: 3px;
     }
 
-/* The type of a property named otherwise: "Destroyed (Creatures Blocking or Blocked By)". */
+/* The type of a property named otherwise: "Chased (Small Animal)". */
 .header-type-note {
     color: grey;
     transition: color var(--transition-time);

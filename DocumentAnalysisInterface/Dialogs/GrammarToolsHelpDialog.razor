@@ -82,8 +82,8 @@
         <p>Without it, there'd be two ways to cheat, and the score catches both:</p>
         <div class="compare">
             <div class="compare-item">
-                <span class="compare-label">One literal glyph per card</span>
-                <p>Every card matches perfectly, so the data costs almost nothing - but the grammar <em>is</em> the corpus, spelled out letter by letter.</p>
+                <span class="compare-label">One literal glyph per document</span>
+                <p>Every document matches perfectly, so the data costs almost nothing - but the grammar <em>is</em> the corpus, spelled out letter by letter.</p>
             </div>
             <div class="compare-item">
                 <span class="compare-label">No glyphs at all</span>
@@ -134,7 +134,7 @@
                 choice is made.
                 <div class="example">
                     <span class="example-label">Example</span>
-                    The line <code>enchant creature.</code> is three pieces: <code>EnchantPermanent</code> → <code>«.»</code> → <code>«end of line»</code>.
+                    The line <code>the dog sleeps.</code> is three pieces: <code>AnimalSleeps</code> → <code>«.»</code> → <code>«end of line»</code>.
                     Recording those three choices costs a few bits. Summed over all @N(Score.Lines) lines, that's the <strong>@N(bits[DataComponent.Tokens])</strong> bits
                     in this row - about <strong>@perLine.ToString("F1") bits per line</strong>.
                 </div>
@@ -147,8 +147,8 @@
                 the text had to pick one, and that pick costs bits here. A glyph that always matches the same scaffold costs nothing.
                 <div class="example">
                     <span class="example-label">Example</span>
-                    <code>CardOutsideBattlefield</code> is <code>Alt("card", "spell"), Opt(Alt("in", "from")), Whose, Zone</code>. Its frames include
-                    <code>card in {Whose} {Zone}</code> and <code>spell from {Whose} {Zone}</code>: which one appeared is information the glyph lets through
+                    <code>AnimalRests</code> is <code>"the", Animal, Alt("sleeps", "naps"), Opt(Alt("in", "on")), "the", Place</code>. Its frames include
+                    <code>the {Animal} sleeps in the {Place}</code> and <code>the {Animal} naps on the {Place}</code>: which one appeared is information the glyph lets through
                     without capturing into a property. Likewise <code>Quantity.One</code> matches "1", "one" or "a" - which spelling was used is a frame choice too.
                 </div>
                 <div class="callout">
@@ -166,7 +166,7 @@
                 has <em>structured</em> - the part a program reading the glyphs gets.
                 <div class="example">
                     <span class="example-label">Example</span>
-                    A <code>CreatureType</code> property choosing among its members costs about 8 bits the first few times, and less for members that keep coming up.
+                    An <code>Animal</code> property choosing among its members costs about 8 bits the first few times, and less for members that keep coming up.
                 </div>
             </dd>
 
@@ -274,7 +274,7 @@
 
         <h4>Nested-only glyphs</h4>
         <p>
-            Some glyphs only ever match inside other glyphs (e.g. <code>CardOutsideBattlefield</code> inside <code>EnchantPermanent</code>). They always show 0 matches and a
+            Some glyphs only ever match inside other glyphs (e.g. <code>Ingredient</code> inside <code>ShoppingList</code>). They always show 0 matches and a
             negative net - their value is counted in their parents' <em>Data</em> - so they're hidden by default. Judge one by what happens to its parents when you change it.
         </p>
 

@@ -74,9 +74,9 @@ public class JoinerRulesTests
 
     [Theory]
     [InlineData(",", true)]
-    [InlineData("as though it didn't", false)]
+    [InlineData("as if it didn't", false)]
     [InlineData("it's", false)]
-    [InlineData("until end of turn.", true)]
+    [InlineData("until the end of the day.", true)]
     [InlineData("", false)]
     public void AdheresToPrecedingText_keeps_a_joiner_with_text_ending_in_tight_punctuation(string precedingText, bool expected)
     {

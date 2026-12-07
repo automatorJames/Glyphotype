@@ -55,7 +55,7 @@ public class ClauseBreak : CaptureUnit
 
     /// <summary>
     /// <paramref name="nib"/> as the nibs it stands for: a plain literal nib with a period inside it (e.g.
-    /// <c>"by it. they can't be regenerated"</c>) is split around each period into the text before it, a bare
+    /// <c>"chases it. it runs away"</c>) is split around each period into the text before it, a bare
     /// <c>"."</c> nib (the clause-break nib - see <see cref="RegexGraph.SpansClauses"/>), and the text after it.
     /// Any other nib is returned as is. Literal text either side keeps the spaces it was written with, so the
     /// split matches exactly what the unsplit text would have under any <see cref="Joiner"/>; a piece that's only

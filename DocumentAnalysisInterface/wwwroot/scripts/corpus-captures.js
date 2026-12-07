@@ -20,8 +20,8 @@ const boundaryClass = 'match-boundary';
 /// is another's prefix at an underscore boundary IS its ancestor - and the DOM ancestor walk in
 /// PHASE 1 doesn't find every such ancestor on its own. Most of the time it does (a capture's span
 /// really is nested inside its parent's span), but the property table's own multi-part header
-/// renders the collapsed chain that led to a capture as a flat row of sibling parts - "Buff »
-/// Transformed Type : Card Type" - each carrying its own path. Matching by lineage rather than by
+/// renders the collapsed chain that led to a capture as a flat row of sibling parts - "Visitor »
+/// Small Animal : Animal" - each carrying its own path. Matching by lineage rather than by
 /// DOM position is what lets hovering the middle part light up itself and everything above it while
 /// leaving the more specific parts to its right muted.
 function isSelfOrAncestorPath(path, collectedPaths) {

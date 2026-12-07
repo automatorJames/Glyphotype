@@ -129,8 +129,8 @@ namespace DocumentAnalysisInterface
         }
 
         /// <summary>
-        /// Whether Corpus Captures spells declared class and property names out as prose ("Card
-        /// Type") instead of showing them exactly as declared ("CardType"). Cosmetic only - the
+        /// Whether Corpus Captures spells declared class and property names out as prose ("Small
+        /// Animal") instead of showing them exactly as declared ("SmallAnimal"). Cosmetic only - the
         /// data-paths hover highlighting keys off are always built from the declared names. Off by
         /// default, so what's on screen matches what's in the glyph definitions.
         /// </summary>

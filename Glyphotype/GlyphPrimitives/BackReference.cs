@@ -1,7 +1,7 @@
 ﻿namespace Glyphotype.GlyphPrimitives;
 
 /// <summary>
-/// A Glyph that refers back to something mentioned earlier - "it", "they", "that creature": an anaphor, in
+/// A Glyph that refers back to something mentioned earlier - "it", "they", "that animal": an anaphor, in
 /// linguistics terms. It matches like any other Glyph, from its own <see cref="Glyph.Nibs"/>; what it refers to, its
 /// <see cref="Antecedent"/>, is resolved afterwards, once the whole line has been tokenized (see
 /// <see cref="BackReferenceResolver"/>).
@@ -15,7 +15,7 @@
 /// What it can refer to is anything marked <see cref="ReferentAttribute"/>, plus every <c>{this}</c>. The resolver
 /// binds it to the most recent one in its line that it agrees with (see <see cref="AgreesWith"/>), or leaves it
 /// unresolved - never guesses. Derive from <see cref="BackReference{T}"/> to refer only to referents of kind
-/// <c>T</c> ("that creature" is a <c>BackReference&lt;CardType&gt;</c>); from this class for a pronoun, which can
+/// <c>T</c> ("that animal" is a <c>BackReference&lt;Animal&gt;</c>); from this class for a pronoun, which can
 /// refer to anything. Where the Glyph containing a back-reference knows better, it binds it outright with
 /// <see cref="RefersToAttribute"/>.
 /// </para>
@@ -75,10 +75,10 @@ public abstract class BackReference : Glyph
 }
 
 /// <summary>
-/// A back-reference that refers only to referents of kind <typeparamref name="T"/>: "that player" is a
-/// <c>BackReference&lt;PlayerIdentity&gt;</c>, so it skips a more recent <c>{this}</c> or creature to find the player.
+/// A back-reference that refers only to referents of kind <typeparamref name="T"/>: "that person" is a
+/// <c>BackReference&lt;Person&gt;</c>, so it skips a more recent <c>{this}</c> or animal to find the person.
 /// <typeparamref name="T"/> is an enum or a glyph type - whatever the referent's <see cref="ReferentAttribute"/>
-/// property captures. For a pronoun that can only mean one kind of thing in its place ("they" in "creatures they
-/// control" can only be a player), a back-reference of that kind matching just the pronoun says so.
+/// property captures. For a pronoun that can only mean one kind of thing in its place ("they" in "the dogs they
+/// walk" can only be people), a back-reference of that kind matching just the pronoun says so.
 /// </summary>
 public abstract class BackReference<T> : BackReference;

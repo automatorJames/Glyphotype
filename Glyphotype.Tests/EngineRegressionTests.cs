@@ -15,35 +15,35 @@ public class EngineRegressionTests
         return GlyphGrammar.FromDefinition(new GrammarDefinition { Glyphs = read.Glyphs, Vocabularies = read.Vocabularies, Markers = read.Markers });
     }
 
-    const string _costs = """
-        public enum CostSymbolKind { [RegexPattern("t")] Tap, [RegexPattern("c")] Colorless, [RegexPattern("g")] Green }
+    const string _steps = """
+        public enum StepSymbolKind { [RegexPattern("h")] Heat, [RegexPattern("s")] Salt, [RegexPattern("p")] Pepper }
 
         public interface IEffect { }
 
         [Dependent]
-        public class CostSymbol : Glyph
+        public class StepSymbol : Glyph
         {
             public override Joiner Joiner => Joiner.None;
             public override Nib[] Nibs => ["{", Prop(Symbol), "}"];
-            public CostSymbolKind Symbol { get; set; }
+            public StepSymbolKind Symbol { get; set; }
         }
 
         [Dependent]
         [JoinedBy(Joiner.None)]
-        public class SymbolRun : CompoundOf<CostSymbol>;
+        public class SymbolRun : CompoundOf<StepSymbol>;
 
         [Dependent]
-        public class AddMana : Glyph, IEffect
+        public class AddSeasoning : Glyph, IEffect
         {
-            public override Nib[] Nibs => ["add", Prop(Mana)];
-            public SymbolRun Mana { get; set; }
+            public override Nib[] Nibs => ["add", Prop(Seasoning)];
+            public SymbolRun Seasoning { get; set; }
         }
 
-        public class Activated : Glyph
+        public class Step : Glyph
         {
             public override Joiner Joiner => Joiner.None;
-            public override Nib[] Nibs => [Prop(Cost), ": ", Prop(Effect)];
-            public SymbolRun Cost { get; set; }
+            public override Nib[] Nibs => [Prop(When), ": ", Prop(Effect)];
+            public SymbolRun When { get; set; }
 
             [TypeFilter(typeof(IEffect))]
             public DynamicGlyph Effect { get; set; }
@@ -51,22 +51,22 @@ public class EngineRegressionTests
         """;
 
     [Theory]
-    [InlineData("{t}: add {c}{c}{g}")]
-    [InlineData("{t}: add {c}{c}{c}")]
+    [InlineData("{h}: add {s}{s}{p}")]
+    [InlineData("{h}: add {s}{s}{s}")]
     public void Repeated_items_inside_a_dynamics_resolution_keep_their_values_and_names(string text)
     {
         // A repeated list's later items are read through narrowed views of their traces. Inside a dynamic's
         // resolution, those traces are renamed and moved into the enclosing match - and views made afterwards used to
         // start over from the graph node: the resolution's own names, and no values.
-        var grammar = Build(_costs);
+        var grammar = Build(_steps);
         var root = grammar.Tokenize(text).Single().CaptureContext.RootCaptureTrace;
 
         var symbols = ParseRenderer.SelfAndDescendants(root).Where(x => x.SourceNode is EnumNode).ToList();
 
         Assert.Equal(4, symbols.Count);
         Assert.All(symbols, x => Assert.NotNull(x.ClrValue));
-        Assert.All(symbols.Skip(1), x => Assert.StartsWith("Activated_Effect_AddMana_", x.FullyQualifiedName));
-        Assert.Equal(text.EndsWith("{g}") ? "Green" : "Colorless", symbols[^1].ClrValue.ToString());
+        Assert.All(symbols.Skip(1), x => Assert.StartsWith("Step_Effect_AddSeasoning_", x.FullyQualifiedName));
+        Assert.Equal(text.EndsWith("{p}") ? "Pepper" : "Salt", symbols[^1].ClrValue.ToString());
 
         // What first surfaced it: the scorer reads every value.
         MdlScorer.Score(grammar, CorpusFixture.Process(grammar, [new TestDocument(TestDocument.Unnamed, text + ".", [])]));

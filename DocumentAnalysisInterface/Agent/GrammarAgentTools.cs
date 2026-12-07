@@ -24,7 +24,7 @@ public sealed class GrammarAgentTools(GrammarAgent agent)
         "Starts (or resumes, after a check-in) a working session: returns the person's instructions, the session's rules as the app configures them " +
         "(when to check in, what a step must achieve), and where the grammar stands. Call this first, and again whenever the person says to continue.")]
     public Task<string> StartSession(
-        [Description("What the person asked for this session, in their words - e.g. \"from scratch\" or \"focus on triggers\". Empty if nothing.")] string instructions = null,
+        [Description("What the person asked for this session, in their words - e.g. \"from scratch\" or \"focus on weekdays\". Empty if nothing.")] string instructions = null,
         CancellationToken cancellation = default) =>
         Run(() => agent.StartSessionAsync(instructions, cancellation));
 

@@ -293,7 +293,7 @@ public static class GlyphSourceReader
                     case "Plural" when arguments.Count == 1:
                         return ReadNib(glyphName, arguments[0]) is NibDefinition plural ? Nested(new NibDefinition.Plural(plural)) : null;
                     case "Plural":
-                        Error(expression, $"{glyphName}: Plural takes the nib it makes plural, e.g. Plural(\"card\") or Plural(Prop(CardType))");
+                        Error(expression, $"{glyphName}: Plural takes the nib it makes plural, e.g. Plural(\"apple\") or Plural(Prop(Animal))");
                         return null;
                     case "Prop" when arguments.Count == 1:
                         var propName = arguments[0] switch

@@ -339,13 +339,13 @@ public static class CoverageDisplay
 public static class BackReferenceDisplay
 {
     /// <summary>
-    /// Where <paramref name="backReference"/> was resolved to, as a property path ("Chooser.Player"), each part paired
+    /// Where <paramref name="backReference"/> was resolved to, as a property path ("Feeds.Person"), each part paired
     /// with the capture it names and the type of what it names. The path is the referent's chain of captures down from
     /// its line's root, found by walking the line's captures as the resolver does - a dynamic property adding a part
-    /// for the glyph it resolved to ("Effect.DestroyAll.Destroyed"), which stands for the property's capture, having
+    /// for the glyph it resolved to ("Effect.Chases.Chased"), which stands for the property's capture, having
     /// none of its own. It's cut to the shortest ending, at least two parts long, that no other capture on the line
-    /// also ends with: "Chosen.CardType", not "Effect.MayChooseAndPayForEach.Chosen.CardType", unless something else on
-    /// the line ends in "Chosen.CardType" too. A single part for <c>{this}</c> (the document itself, a
+    /// also ends with: "Chased.Animal", not "Effect.ChasesAndCatches.Chased.Animal", unless something else on
+    /// the line ends in "Chased.Animal" too. A single part for <c>{this}</c> (the document itself, a
     /// <see cref="Glyphotype.BackReferences.This"/>), or "unresolved", with no capture, when nothing before it agreed with it.
     /// </summary>
     public static IReadOnlyList<(string Text, Glyphotype.RegexGeneration.Graph.CaptureTrace Capture, Type Type)> ReferentPath(
@@ -458,7 +458,7 @@ public static class LoweredLayout
 {
     /// <summary>
     /// How many documents a page shows at once: fewer than Corpus Captures, since every line carries its whole lowered
-    /// tree, and a tree of a long card runs to hundreds of nodes.
+    /// tree, and a tree of a long document runs to hundreds of nodes.
     /// </summary>
     public const int DocumentsPerPage = 25;
 

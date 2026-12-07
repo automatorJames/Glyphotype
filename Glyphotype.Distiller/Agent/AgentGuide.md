@@ -93,7 +93,7 @@ write down the corpus using it. Lower is better. The baseline is the same corpus
   for itself, so cover rare text by reusing or widening what exists before writing a glyph just for it.
 - **A vocabulary costs only the members the corpus uses.** Members that never match, and synonyms that never spell
   anything, are free, because a finished grammar would cull them. So never spell out an `Alt` of words an existing
-  vocabulary already covers (`Alt("creature", "land", "artifact")` instead of a `CardType` property) to "save" the
+  vocabulary already covers (`Alt("dog", "cat", "bird")` instead of an `Animal` property) to "save" the
   members you don't need. Those cost nothing, and the property is the better grammar: named, captured, reusable.
 - **Each match costs the choices it makes.** Those are:
   - which glyph it is;
@@ -105,7 +105,7 @@ write down the corpus using it. Lower is better. The baseline is the same corpus
 - **An open-ended regex pays to spell what it swallows.** Text matched by a `Pattern` with `+`, `*` or a character
   class (`[^.]+`, `\w+`, `.`) is masked out of the frame and spelled out the first time each distinct text appears.
   A catch-all costs about what writing its texts out would, so it never beats modeling them. Use patterns for
-  small closed variations (`an?`, `cards?`), not to hide text.
+  small closed variations (`an?`, `apples?`), not to hide text.
 - A glyph's **net bits** = what its matches would cost as unmatched text − what they cost as matches − its own
   definition. Positive means it pays for itself. A nested-only glyph's net is minus its definition cost; the glyphs
   using it are credited instead. A glyph that's also matched nested is marked as such, and its net undersells it.
@@ -175,7 +175,7 @@ that token is (`[Nib.This, "'s owner"]` matches "{this}'s owner"). So a possessi
 | `"text"` | the text exactly, as literal characters (no regex) |
 | `Alt("a", "b")` | exactly one of the texts |
 | `Opt(nib)` | the nib, or nothing. It wraps text, `Alt` or `Pattern` - never `Prop` (make the property `[Optional]` instead), `Plural` or `Nib.This` |
-| `Plural(nib)` | the nib, singular or plural: `Plural("card")` matches card and cards, `Plural(Prop(CardType))` creature and creatures. Never wraps `Opt`, `Plural` or `Nib.This` |
+| `Plural(nib)` | the nib, singular or plural: `Plural("apple")` matches apple and apples, `Plural(Prop(Animal))` dog and dogs. Never wraps `Opt`, `Plural` or `Nib.This` |
 | `Pattern(@"regex")` | a regex, for what the others can't express, e.g. `Pattern("an?")` |
 | `Prop(Name)` | the property `Name` |
 | `Nib.This` | `{this}`, the document's name: captured as a `This`, with no property to hold it |
@@ -227,25 +227,25 @@ periods. Otherwise it doesn't match at all, so "the dog naps" won't match inside
 shared fragments, write `[Dependent]` glyphs nested inside whole-clause ones.
 
 **Periods.** Every period ends a clause, and the tokenizer emits it (along with any `)` or `"` straight after it) as
-a clause break, shown as ` . `. To cover several sentences, put the period inside a literal nib (`"by it. they
-can't be regenerated"`) or write it as its own `"."` nib. A clause's closing period is always a break, so one written
+a clause break, shown as ` . `. To cover several sentences, put the period inside a literal nib (`"chases it. it
+runs away"`) or write it as its own `"."` nib. A clause's closing period is always a break, so one written
 at the end of a top-level glyph is simply dropped. It's an error on a `[Dependent]` glyph, or on one another glyph
 uses as a property, because there the period would fall inside a larger match. No
 pattern, `Alt` or `Opt` may contain a period.
 
-**Back-references** ("it", "they", "that creature") are glyphs deriving from `BackReference`. They match like any glyph.
+**Back-references** ("it", "they", "that animal") are glyphs deriving from `BackReference`. They match like any glyph.
 After the line is tokenized, each one resolves to the most recent earlier **referent** in its line that it agrees with.
 If nothing agrees, it stays unresolved and is counted.
 - `[Referent]` on a property makes its captured value a referent. On a glyph class, every match of the class is one.
   Mark only what something later refers back to.
-- A referent's kind is its type, never written: an enum property's kind is the enum (`CardType`), a glyph's is the
+- A referent's kind is its type, never written: an enum property's kind is the enum (`Animal`), a glyph's is the
   glyph, and a one-of's is whichever alternative matched. Every `{this}` is a referent, of kind `This`.
-- `BackReference<T>` refers only to referents of kind `T`: `class ThatCard : BackReference<CardType>` matching
-  "that creature" skips a more recent `{this}` or player. Plain `BackReference` refers to any kind.
+- `BackReference<T>` refers only to referents of kind `T`: `class ThatAnimal : BackReference<Animal>` matching
+  "that animal" skips a more recent `{this}` or person. Plain `BackReference` refers to any kind.
 - The standard pronouns are built in, so use them as property types without declaring them: `It`, `Its`, `Itself`
   (singular) and `They`, `Them`, `Their`, `Themselves`, `These`, `Those` (plural). Don't declare a glyph with one of
-  these names. Where a pronoun can only mean one kind of thing in its place ("they" in "creatures they control" is a
-  player), declare a `BackReference<T>` of that kind matching it, and use it in that place.
+  these names. Where a pronoun can only mean one kind of thing in its place ("they" in "the dogs they walk" is a
+  person), declare a `BackReference<T>` of that kind matching it, and use it in that place.
 - Number is optional on both sides, and written the same way on both: `[Singular]` or `[Plural]` beside `[Referent]`
   says what a referent is, and on a back-reference says what it refers to, so "it" skips plural referents and "they"
   singular ones. Leave it off unless that's needed.

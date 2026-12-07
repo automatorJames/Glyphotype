@@ -3,8 +3,8 @@ namespace Glyphotype.RegexGeneration.Presentation;
 /// <summary>
 /// Breaks a long literal match across lines, so a phrase doesn't push every line's comment column to the right.
 /// A word that would take its line, indent included, to <see cref="SmartRegexStaticRules.LiteralWrapColumn"/>
-/// starts the next line instead, with the space before it leading that line - the way <c>any[ ]creatures</c> /
-/// <c>[ ]with[ ]banding</c> reads. A word too long for any line keeps a line to itself; a trailing space (a joiner
+/// starts the next line instead, with the space before it leading that line - the way <c>mostly[ ]sunny,</c> /
+/// <c>[ ]with[ ]a[ ]high[ ]near</c> reads. A word too long for any line keeps a line to itself; a trailing space (a joiner
 /// folded onto the literal's line) stays on the last line, there being no word after it to carry.
 /// <para>
 /// Every space is already written <see cref="BuiltRegex.EscapedSpace"/>, never a bare space, so breaking the line

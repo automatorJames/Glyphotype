@@ -25,7 +25,7 @@ public static class NibNesting
     /// <param name="embeddedName">The embedded glyph's name, for an <see cref="Kind.Embedded"/> nib ("This").</param>
     public static string GetOptionalError(Kind inner, string embeddedName = null) => inner switch
     {
-        Kind.Plural => "Opt(Plural(...)) - a nib can't be both optional and plural; write its forms out, e.g. Opt(Alt(\"card\", \"cards\"))",
+        Kind.Plural => "Opt(Plural(...)) - a nib can't be both optional and plural; write its forms out, e.g. Opt(Alt(\"apple\", \"apples\"))",
         Kind.Property => "Opt(Prop(...)) - make a property optional with [Optional] on it instead",
         Kind.Embedded => $"Opt(Nib.{embeddedName}) - an embedded glyph can't be optional; write the glyph with and without it",
         _ => null,
@@ -37,7 +37,7 @@ public static class NibNesting
     {
         Kind.Plural => "Plural(Plural(...)) - a nib can only be made plural once",
         Kind.Embedded => $"Plural(Nib.{embeddedName}) - an embedded glyph can't be made plural",
-        Kind.Optional => "Plural(Opt(...)) - a nib can't be both optional and plural; write its forms out, e.g. Opt(Alt(\"card\", \"cards\"))",
+        Kind.Optional => "Plural(Opt(...)) - a nib can't be both optional and plural; write its forms out, e.g. Opt(Alt(\"apple\", \"apples\"))",
         _ => null,
     };
 

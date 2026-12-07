@@ -62,8 +62,8 @@ else
 
                     @{
                         // One row per real occurrence: a terminal child nested under a repeated
-                        // ("*"-quantified) ancestor can capture more than once (e.g. two keywords in
-                        // one ManyOf<Buff> list) - every occurrence shares this one table position,
+                        // ("*"-quantified) ancestor can capture more than once (e.g. two ingredients in
+                        // one ManyOf<Ingredient> list) - every occurrence shares this one table position,
                         // distinguished by PositionLabel below, rather than getting a branch of its own.
                         var terminals = BranchTrace.Children.Where(x => x.IsTerminal || CaptureDisplay.IsLeafGlyph(x)).SelectMany(x => x).ToList();
 
@@ -76,7 +76,7 @@ else
                                 <tbody>
                                     @if (BranchTrace.ClrValue is Glyphotype.GlyphPrimitives.BackReference branchBackReference)
                                     {
-                                        <!-- A back-reference with captures of its own ("that player") is a branch, not a row:
+                                        <!-- A back-reference with captures of its own ("that person") is a branch, not a row:
                                              what it refers to gets a row of its own, at the top of its table. -->
                                         <tr data-path="@BranchTrace.HoverPath">
                                             <td class="prop-capture-table-cell first-column" style=@(OwnColorStyle())>refers to</td>
@@ -199,7 +199,7 @@ else
     /// The key to look <see cref="CaptureTraceDisplayContext.Palettes"/> up by: <see cref="CaptureTrace.Representative"/>
     /// when set, since <see cref="CaptureTraceDisplayContext"/> hands out one palette slot per distinct
     /// named group, not per repeat occurrence - every occurrence of a group nested inside a repeated
-    /// ancestor (e.g. the "flying" and "first strike" rows under <c>SecondPlus &gt;&gt; Keyword</c>) is
+    /// ancestor (e.g. the "sugar" and "eggs" rows under <c>SecondPlus &gt;&gt; Ingredient</c>) is
     /// the same semantic capture slot, just a different repetition, so they share the one hue assigned
     /// to that slot's representative.
     /// </summary>
@@ -207,7 +207,7 @@ else
 
     /// <summary>
     /// The text <paramref name="trace"/> captured, then the path to what <paramref name="backReference"/>, its value,
-    /// refers to (see <see cref="BackReferenceDisplay.ReferentPath"/>): "they -> DestroyAll.Destroyed". Each part of the
+    /// refers to (see <see cref="BackReferenceDisplay.ReferentPath"/>): "it -> Chases.Chased". Each part of the
     /// path stands for the capture it names: in its color, highlighting it on hover - it alone, not the back-reference
     /// whose row it's in (<c>data-path-isolated</c>) - and previewing its type. A part whose capture has no color (one
     /// hidden as collapsible) takes the one before it's, and with none before it stays the plain value color.
@@ -251,9 +251,9 @@ else
     /// " (position N)" for a leaf whose declared property sits beneath a <c>List&lt;&gt;</c>-typed
     /// ancestor - checked via the regex graph's own ancestor chain, not the capture tree, since
     /// "listable" is a structural fact about the property's declared shape (it could always have zero,
-    /// one, or many occurrences), independent of how many times it actually occurred on this card. Shown
-    /// even for a single occurrence so a viewer isn't left guessing whether "Keyword" here means exactly
-    /// one keyword or happens to be a list that only matched once.
+    /// one, or many occurrences), independent of how many times it actually occurred in this document. Shown
+    /// even for a single occurrence so a viewer isn't left guessing whether "Ingredient" here means exactly
+    /// one ingredient or happens to be a list that only matched once.
     /// </summary>
     static string PositionLabel(CaptureTrace leaf) =>
         leaf.IsListPosition
@@ -323,7 +323,7 @@ else
     Type OwnGlyph => BranchTrace.ClrValue?.GetType();
 
     /// <summary>
-    /// The name of <see cref="OwnGlyph"/>, for a property named otherwise - "Destroyed", a CreaturesBlockingOrBlockedBy -
+    /// The name of <see cref="OwnGlyph"/>, for a property named otherwise - "Chased", a SmallAnimal -
     /// as names are displayed. Null where it's the property's own name, or where it's a wrapper with no name worth
     /// showing: a dynamic's value, or a generic primitive's (the part after a dynamic or one-of names what it resolved to).
     /// </summary>
@@ -354,8 +354,8 @@ else
     /// The header broken into its individually-styled parts: each collapsed ancestor skipped on the
     /// way down (joined by ":"), then <see cref="BranchTrace"/>'s own name, then — for a
     /// <see cref="DynamicGlyphNode"/> property or a <see cref="GlyphOneOfNode"/> choice — the resolved
-    /// type it turned out to be (e.g. "Result ⇢ This Deals Damage", or "Card or Creature Type »
-    /// Card Type"), joined by whichever glyph names that relationship. A dynamic property's declared
+    /// type it turned out to be (e.g. "Effect ⇢ Animal Sleeps", or "Animal or Person »
+    /// Person"), joined by whichever glyph names that relationship. A dynamic property's declared
     /// name only says what role it plays in its parent, and a one-of's declared name only says it's a
     /// choice among alternatives; which type either actually resolved to is equally load-bearing
     /// information and shouldn't be hidden. Not a proper data-path step in either case, just a

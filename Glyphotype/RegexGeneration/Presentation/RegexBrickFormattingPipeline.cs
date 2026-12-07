@@ -45,7 +45,7 @@ internal class RegexBrickFormattingPipeline
             // Every brick's default display text is its own pattern with spaces escaped. A TextNode already
             // carries them that way (EscapeSpaces is idempotent, so this is a no-op there); what this reaches
             // is the pattern-derived bricks a RegexPatternAttribute produced - enum member synonyms like
-            // "each player's", terminal patterns like "((in|from) )?" - which keep raw spaces in their own
+            // "in the kitchen", terminal patterns like "((in|from) )?" - which keep raw spaces in their own
             // Regex. Escaping display-side only keeps the rendered regex uniform without touching the
             // compiled pattern.
             brick.RegexFormatted = BuiltRegex.EscapeSpaces(brick.Regex);

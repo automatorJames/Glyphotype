@@ -34,7 +34,7 @@ public enum LoweredNodeStatus
 /// One node of a lowered tree: its kind (the engine's name for the shape), the family that kind belongs to, how it
 /// came out, its fields, and where in the line's text it came from, when the engine knows.
 /// </summary>
-/// <param name="Kind">The engine's name for the node's shape, e.g. "DealDamage".</param>
+/// <param name="Kind">The engine's name for the node's shape, e.g. "Forecast".</param>
 /// <param name="Family">Which of <see cref="ILoweringEngine.Families"/> the node belongs to.</param>
 /// <param name="Text">What a terminal, opaque or reference node holds, as text; null for a lowered node, whose content is its fields.</param>
 /// <param name="Note">A word about the node: the vocabulary a term is from, the glyph an opaque node came from, a reference's antecedent.</param>

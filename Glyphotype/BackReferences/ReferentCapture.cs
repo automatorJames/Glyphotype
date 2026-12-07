@@ -19,7 +19,7 @@ public sealed record ReferentCapture(object Value, CaptureTrace Trace, Grammatic
     /// <summary>
     /// The referent <paramref name="value"/>, captured at <paramref name="trace"/>, with <paramref name="number"/>. A
     /// value that's itself a resolved back-reference stands for whatever it refers to, so a later pronoun joins the same
-    /// chain - "destroy it. it can't be regenerated" - rather than stopping at the first pronoun. A <see cref="This"/>
+    /// chain - "the dog chases it. it runs away" - rather than stopping at the first pronoun. A <see cref="This"/>
     /// is always the document itself.
     /// </summary>
     public static ReferentCapture Of(object value, CaptureTrace trace, GrammaticalNumber number) =>

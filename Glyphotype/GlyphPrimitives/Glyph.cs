@@ -438,7 +438,7 @@ public abstract class Glyph : CaptureUnit
         static bool HasToken(string text) =>
             text?.Replace("\\", "").Contains(IDocument.ThisToken) == true;
 
-        const string useThisNib = $"write it as {nameof(Nib)}.{nameof(Nib.This)}, a nib of its own, so it's captured as a {nameof(This)} - e.g. [\"when\", {nameof(Nib)}.{nameof(Nib.This)}, \"dies,\"]";
+        const string useThisNib = $"write it as {nameof(Nib)}.{nameof(Nib.This)}, a nib of its own, so it's captured as a {nameof(This)} - e.g. [\"when\", {nameof(Nib)}.{nameof(Nib.This)}, \"wakes up,\"]";
 
         foreach (var nib in GlyphTypeCache.GetConfiguration(type).Nibs)
         {

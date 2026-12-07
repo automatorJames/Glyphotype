@@ -20,7 +20,7 @@
         <span class="echo-container" style=@GetEchoContainerStyle() data-path=@($"{Line?.DataPath}-{CaptureTrace.HoverPath}-{CaptureTrace.Index}")>
             @* Words.Split(' ', RemoveEmptyEntries) drops any leading/trailing space the raw gap
                text had (e.g. a captured word immediately before this UnmatchedString) — restore it
-               here so there's still a gap between "creature" and "card" once Echoes is on. *@
+               here so there's still a gap between "mostly" and "sunny" once Echoes is on. *@
             @GetBoundaryWhitespace(echoOccurrence.Text, leading: true)
             @for (int i = 0; i < echoOccurrence.Words.Length; i++)
             {
@@ -156,8 +156,8 @@
     /// The key to look <see cref="CaptureTraceDisplayContext.Palettes"/> up by: <see cref="CaptureTrace.Representative"/>
     /// when set, since <see cref="DocumentAnalysisInterface.Components.CorpusCaptures.CaptureTraceDisplayContext"/>
     /// hands out one palette slot per distinct named group, not per repeat occurrence - every occurrence
-    /// of a group nested inside a repeated ancestor (e.g. "flying" and "first strike" both under
-    /// <c>SecondPlus &gt;&gt; Keyword</c>) is the same semantic capture slot, just at a different text
+    /// of a group nested inside a repeated ancestor (e.g. "sugar" and "eggs" both under
+    /// <c>SecondPlus &gt;&gt; Ingredient</c>) is the same semantic capture slot, just at a different text
     /// position, so they share the one hue assigned to that slot's representative.
     /// </summary>
     static CaptureTrace PaletteKey(CaptureTrace trace) => trace.Representative ?? trace;

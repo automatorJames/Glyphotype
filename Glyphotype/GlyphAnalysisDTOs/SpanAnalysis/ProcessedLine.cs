@@ -68,7 +68,7 @@ public class ProcessedLine
 
     /// <summary>
     /// How many of <paramref name="text"/>'s words any unmatched span touches. Counted over the line's own words rather
-    /// than summed per token: tokens don't split where words do ("investigate.(create" is one word but a glyph, a
+    /// than summed per token: tokens don't split where words do ("sleeps.(then" is one word but a glyph, a
     /// clause break and another glyph), so counting each token's words would credit one word several times over.
     /// </summary>
     static int CountUnmatchedWords(string text, List<CaptureUnit> units)
