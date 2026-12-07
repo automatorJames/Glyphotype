@@ -16,11 +16,22 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <!--
+    The corpus the app is built for: the projects defining its Glyph types, its ICorpusDefinition and, optionally, its
+    lowering engine. The app finds each in the assemblies beside it, never by name, so pointing it at another corpus is
+    only a matter of building it with other projects - set GlyphotypeCorpusProjects (a semicolon-separated list of project
+    paths) on the command line, in the environment, or in a CorpusProjects.props beside this file, which git ignores.
+  -->
+  <Import Project="CorpusProjects.props" Condition="Exists('CorpusProjects.props')" />
+
+  <PropertyGroup>
+    <GlyphotypeCorpusProjects Condition="'$(GlyphotypeCorpusProjects)' == ''">..\MTGGlyphs\MTGGlyphs.csproj;..\MTGRulesIR\MTGRulesIR.csproj</GlyphotypeCorpusProjects>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Glyphotype\Glyphotype.csproj" />
-    <ProjectReference Include="..\MTGGlyphs\MTGGlyphs.csproj" />
     <ProjectReference Include="..\Glyphotype.Distiller\Glyphotype.Distiller.csproj" />
-    <ProjectReference Include="..\MTGRulesIR\MTGRulesIR.csproj" />
+    <ProjectReference Include="$(GlyphotypeCorpusProjects)" />
   </ItemGroup>
 
 	<ItemGroup>

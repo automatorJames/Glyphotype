@@ -17,7 +17,7 @@
 public sealed class GlyphGrammar
 {
     static readonly Lazy<GlyphGrammar> _default = new(() =>
-        new GlyphGrammar(LoadAllAssemblyTypes()));
+        new GlyphGrammar(AppAssemblies.Types));
 
     /// <summary>
     /// The grammar of every Glyph type in the assemblies alongside the running one - Glyph types are defined by
@@ -75,7 +75,7 @@ public sealed class GlyphGrammar
 
     /// <summary>A grammar of every type in <paramref name="assemblies"/>.</summary>
     public static GlyphGrammar FromAssemblies(IEnumerable<Assembly> assemblies) =>
-        new(assemblies.SelectMany(GetLoadableTypes));
+        new(assemblies.SelectMany(AppAssemblies.GetLoadableTypes));
 
     /// <summary>
     /// Tokenizes one line, <paramref name="sourceText"/>, and resolves its back-references (see
@@ -293,49 +293,5 @@ public sealed class GlyphGrammar
         }
 
         return visited;
-    }
-
-    /// <summary>
-    /// Loads every non-dynamic assembly sitting alongside the running one and returns every type across the loaded
-    /// AppDomain - how <see cref="Default"/> finds the consumer assemblies that define Glyph types.
-    /// </summary>
-    static IEnumerable<Type> LoadAllAssemblyTypes()
-    {
-        var loadedPaths = AppDomain.CurrentDomain.GetAssemblies()
-            .Where(a => !a.IsDynamic && !string.IsNullOrEmpty(a.Location))
-            .Select(a => a.Location)
-            .ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        foreach (var dllPath in Directory.GetFiles(AppContext.BaseDirectory, "*.dll"))
-        {
-            if (loadedPaths.Contains(dllPath))
-                continue;
-
-            try
-            {
-                Assembly.LoadFrom(dllPath);
-            }
-            catch
-            {
-                // Not every DLL in the output directory is a managed assembly we can load; skip those.
-            }
-        }
-
-        return AppDomain.CurrentDomain.GetAssemblies()
-            .Where(a => !a.IsDynamic)
-            .SelectMany(GetLoadableTypes)
-            .ToList();
-    }
-
-    static IEnumerable<Type> GetLoadableTypes(Assembly assembly)
-    {
-        try
-        {
-            return assembly.GetTypes();
-        }
-        catch (ReflectionTypeLoadException e)
-        {
-            return e.Types.Where(t => t != null);
-        }
     }
 }

@@ -365,3 +365,6 @@ FodyWeavers.xsd
 
 # Large card data dump (download locally, do not commit)
 AllPrintings.json
+
+# A local choice of corpus for the grammar app (see DocumentAnalysisInterface.csproj)
+DocumentAnalysisInterface/CorpusProjects.props

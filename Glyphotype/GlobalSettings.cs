@@ -11,9 +11,9 @@ namespace Glyphotype;
 public class GlobalSettings
 {
     const string _sectionName = nameof(GlobalSettings);
-    const string _baseFileName = "appsettings.json";
+    const string _baseFileName = "appsettings";
 
-    public string SqlConnString { get; init; }
+    /// <summary>Whether a corpus's documents with no text are read too - a hint to its <see cref="Interfaces.IDocumentRepository"/>.</summary>
     public bool IncludeEmptyDocuments { get; init; }
 
     /// <summary>
@@ -42,13 +42,25 @@ public class GlobalSettings
     /// assembly (where the build drops them). Mirrors the layering a generic host would apply, so a
     /// host binding the same section through <c>IConfiguration</c> would land on the same values.
     /// </summary>
-    static GlobalSettings Load()
+    static GlobalSettings Load() =>
+        ReadSection<GlobalSettings>(_sectionName, _baseFileName)
+            ?? throw new InvalidOperationException(
+                $"No '{_sectionName}' section was found in any of [{string.Join(", ", GetFileNamesInPrecedenceOrder(_baseFileName))}] " +
+                $"under {AppContext.BaseDirectory}.");
+
+    /// <summary>
+    /// The <paramref name="sectionName"/> section of <c>{baseFileName}.json</c> overlaid with <c>{baseFileName}.{environment}.json</c>,
+    /// both looked for next to the executing assembly, as <typeparamref name="T"/> - or null where neither has it. How a consumer
+    /// assembly reads settings of its own (a corpus's database, say), from a file it ships beside itself, the way
+    /// <see cref="Current"/> reads the app's.
+    /// </summary>
+    public static T ReadSection<T>(string sectionName, string baseFileName) where T : class
     {
         JObject merged = null;
 
-        foreach (var fileName in GetFileNamesInPrecedenceOrder())
+        foreach (var fileName in GetFileNamesInPrecedenceOrder(baseFileName))
         {
-            var section = ReadSection(Path.Combine(AppContext.BaseDirectory, fileName));
+            var section = ReadSection(Path.Combine(AppContext.BaseDirectory, fileName), sectionName);
 
             if (section == null)
                 continue;
@@ -61,24 +73,19 @@ public class GlobalSettings
                 merged.Merge(section, new JsonMergeSettings { MergeArrayHandling = MergeArrayHandling.Replace });
         }
 
-        if (merged == null)
-            throw new InvalidOperationException(
-                $"No '{_sectionName}' section was found in any of [{string.Join(", ", GetFileNamesInPrecedenceOrder())}] " +
-                $"under {AppContext.BaseDirectory}.");
-
-        return merged.ToObject<GlobalSettings>();
+        return merged?.ToObject<T>();
     }
 
     /// <summary>
     /// The base file, then the environment-specific overlay if one is named - lowest precedence first,
     /// since <see cref="Load"/> merges in the order this yields.
     /// </summary>
-    static IEnumerable<string> GetFileNamesInPrecedenceOrder()
+    static IEnumerable<string> GetFileNamesInPrecedenceOrder(string baseFileName)
     {
-        yield return _baseFileName;
+        yield return $"{baseFileName}.json";
 
         if (GetEnvironmentName() is string environmentName)
-            yield return $"appsettings.{environmentName}.json";
+            yield return $"{baseFileName}.{environmentName}.json";
     }
 
     /// <summary>
@@ -95,11 +102,11 @@ public class GlobalSettings
     }
 
     /// <summary>
-    /// The <c>GlobalSettings</c> object out of <paramref name="filePath"/>, or null if the file doesn't
+    /// The <paramref name="sectionName"/> object out of <paramref name="filePath"/>, or null if the file doesn't
     /// exist or carries no such section. A file that exists but can't be parsed is an error rather than a
     /// silent miss: falling back to defaults there would quietly change how the corpus tokenizes.
     /// </summary>
-    static JObject ReadSection(string filePath)
+    static JObject ReadSection(string filePath, string sectionName)
     {
         if (!File.Exists(filePath))
             return null;
@@ -112,9 +119,9 @@ public class GlobalSettings
         }
         catch (JsonException e)
         {
-            throw new InvalidOperationException($"Could not parse {filePath} while loading {_sectionName}.", e);
+            throw new InvalidOperationException($"Could not parse {filePath} while loading {sectionName}.", e);
         }
 
-        return root[_sectionName] as JObject;
+        return root[sectionName] as JObject;
     }
 }

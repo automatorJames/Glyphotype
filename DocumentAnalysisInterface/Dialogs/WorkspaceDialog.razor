@@ -1,4 +1,4 @@
-@inject IJSRuntime JS
+﻿@inject IJSRuntime JS
 
 <CustomDialog OnBackdropClick="Close" CloseOnEscape="true" ContainerStyle="@(ShowingJournal ? "max-width: min(820px, 94vw);" : "max-width: min(560px, 94vw);")">
     <TitleContent>@Title</TitleContent>
@@ -92,7 +92,7 @@
                 @if (GuidanceConfigured)
                 {
                     <p class="dialog-note">
-                        This guidance is set in the app's settings (<code>WorkspaceGuidance</code> in appsettings), so it travels with the code: change it there.
+                        This guidance is set by the corpus's definition or in the app's settings (<code>WorkspaceGuidance</code> in appsettings), so it travels with the code: change it there.
                     </p>
                 }
                 <p class="dialog-note">

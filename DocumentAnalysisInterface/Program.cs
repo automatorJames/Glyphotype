@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
-using MTGGlyphs.Data;
 using Glyphotype.Interfaces;
 using Glyphotype.GlyphAnalysisDTOs;
 using Glyphotype.Distiller.Workbench;
@@ -24,7 +23,15 @@ public class Program
         builder.Services.AddSingleton(GlobalSettings.Current);
         builder.Services.AddScoped<ProtectedLocalStorage>();
         builder.Services.AddScoped<RuntimeSettings>();
-        builder.Services.AddSingleton<IDocumentRepository, CardDataGetter>();
+
+        // The corpus the app is built for, and its lowering engine if it has one: each supplied by an assembly the build put
+        // beside this one (see DocumentAnalysisInterface.csproj), and found there rather than named here.
+        var corpusDefinition = AppAssemblies.CreateSingle<ICorpusDefinition>()
+            ?? throw new InvalidOperationException($"No {nameof(ICorpusDefinition)} ships with the app: build it with a corpus project (see DocumentAnalysisInterface.csproj).");
+        var loweringEngine = AppAssemblies.CreateSingle<Glyphotype.Lowering.ILoweringEngine>();
+
+        builder.Services.AddSingleton(corpusDefinition);
+        builder.Services.AddSingleton<IDocumentRepository>(services => corpusDefinition.CreateRepository(services.GetRequiredService<GlobalSettings>()));
 
         var appData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Glyphotype");
 
@@ -38,8 +45,8 @@ public class Program
 
         // Where glyph sources are read from and written to - by Grammar Tools commits.
         var glyphSources = new GlyphSourceLocation(
-            Directory: Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, "..", "MTGGlyphs", "GlyphDefinitions")),
-            Namespace: "MTGGlyphs.GlyphDefinitions");
+            Directory: Path.GetFullPath(corpusDefinition.GlyphSourceDirectory),
+            Namespace: corpusDefinition.GlyphSourceNamespace);
 
         builder.Services.AddSingleton(glyphSources);
 
@@ -51,7 +58,7 @@ public class Program
         // differs from the sources has the corpus tokenized once at startup, by itself, rather than twice.
         builder.Services.AddSingleton(services => new WorkspaceManager(
             new SourceWorkspace(
-                Name: "MTGGlyphs",
+                Name: corpusDefinition.Name,
                 Grammar: GlyphGrammar.Default,
                 Corpus: services.GetRequiredService<CorpusAnalyzer>().Documents ?? throw new InvalidOperationException("The corpus isn't read yet"),
                 Documents: new(() =>
@@ -65,7 +72,7 @@ public class Program
                 SourceNamespace: glyphSources.Namespace),
             root: Path.Combine(appData, "workspaces"),
             legacyWorkingDefinitionPath: Path.Combine(appData, "working-grammar.json"),
-            configuredGuidance: WorkspaceGuidance(builder.Configuration.GetSection("WorkspaceGuidance"))));
+            configuredGuidance: WorkspaceGuidance(builder.Configuration.GetSection("WorkspaceGuidance"), corpusDefinition)));
 
         // What every tab shows: the corpus as the active workspace's grammar tokenizes it.
         builder.Services.AddSingleton(services => new ActiveCorpus(
@@ -76,7 +83,9 @@ public class Program
 
         // The grammar's lowering engine, if the corpus has one: what the Lowered view shows. Generic to the app - it only
         // reads Glyphotype.Lowering's contract - and composed here, where the grammar is.
-        builder.Services.AddSingleton<Glyphotype.Lowering.ILoweringEngine>(new MTGRulesIR.Display.RulesLoweringEngine());
+        if (loweringEngine is not null)
+            builder.Services.AddSingleton(loweringEngine);
+
         builder.Services.AddSingleton(services => new LoweredCorpus(
             services.GetRequiredService<ActiveCorpus>(),
             services.GetService<Glyphotype.Lowering.ILoweringEngine>()));
@@ -96,8 +105,9 @@ public class Program
             return new GrammarAgent(
                 services.GetRequiredService<WorkspaceManager>(),
                 settings: agentSettings,
-                corpusDescription: () => "the text of cards in the card database"
-                    + (corpus.Volumes.Kind == VolumeSelectionKind.All ? "" : $", from {corpus.Volumes.Describe()} (sets, by set sequence)"));
+                corpusDescription: () => corpusDefinition.Description
+                    + (corpus.Volumes.Kind == VolumeSelectionKind.All ? ""
+                        : $", from {corpus.Volumes.Describe()}" + (corpusDefinition.VolumesDescription is string volumes ? $" ({volumes})" : "")));
         });
 
         // The same tools, worked by an agent the app runs itself where there's a local one (the Claude Code CLI) to run:
@@ -222,10 +232,19 @@ public class Program
     }
 
     /// <summary>
-    /// Guidance by workspace name: each entry is the text itself, or (since JSON has no multi-line strings) an array of its lines.
+    /// Guidance by workspace name: the corpus's own for its source workspace, then any configured - each entry the text itself,
+    /// or (since JSON has no multi-line strings) an array of its lines - which overrides it.
     /// </summary>
-    static Dictionary<string, string> WorkspaceGuidance(IConfigurationSection section) =>
-        section.GetChildren().ToDictionary(
-            x => x.Key,
-            x => x.Value ?? string.Join(Environment.NewLine, x.GetChildren().OrderBy(line => int.Parse(line.Key)).Select(line => line.Value)));
+    static Dictionary<string, string> WorkspaceGuidance(IConfigurationSection section, ICorpusDefinition corpus)
+    {
+        var guidance = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        if (!string.IsNullOrWhiteSpace(corpus.Guidance))
+            guidance[corpus.Name] = corpus.Guidance;
+
+        foreach (var entry in section.GetChildren())
+            guidance[entry.Key] = entry.Value ?? string.Join(Environment.NewLine, entry.GetChildren().OrderBy(line => int.Parse(line.Key)).Select(line => line.Value));
+
+        return guidance;
+    }
 }
