@@ -25,7 +25,7 @@
   <Import Project="CorpusProjects.props" Condition="Exists('CorpusProjects.props')" />
 
   <PropertyGroup>
-    <GlyphotypeCorpusProjects Condition="'$(GlyphotypeCorpusProjects)' == ''">..\MTGGlyphs\MTGGlyphs.csproj;..\MTGRulesIR\MTGRulesIR.csproj</GlyphotypeCorpusProjects>
+    <GlyphotypeCorpusProjects Condition="'$(GlyphotypeCorpusProjects)' == ''">..\Glyphotype.Samples.Forecasts\Glyphotype.Samples.Forecasts.csproj</GlyphotypeCorpusProjects>
   </PropertyGroup>
 
   <ItemGroup>
