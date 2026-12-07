@@ -33,7 +33,7 @@ public class Program
         builder.Services.AddSingleton(corpusDefinition);
         builder.Services.AddSingleton<IDocumentRepository>(services => corpusDefinition.CreateRepository(services.GetRequiredService<GlobalSettings>()));
 
-        var appData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Glyphotype");
+        var appData = AppDataFolder(corpusDefinition);
 
         // Which of the corpus's volumes are read: those last chosen in the settings, kept here between runs.
         var corpusVolumesPath = Path.Combine(appData, "corpus-volumes.json");
@@ -229,6 +229,31 @@ public class Program
         {
             startup.Fail(exception);
         }
+    }
+
+    /// <summary>
+    /// Where the app keeps what it keeps between runs for <paramref name="corpus"/> - its workspaces, the volumes last chosen,
+    /// the agent's working folder: a folder of the corpus's own under the local app data's Glyphotype folder, so an app built
+    /// for one corpus never opens another's workspaces. Before the app could be built for more than one corpus, its one
+    /// corpus's data sat in the Glyphotype folder itself, and stays there for that corpus - the one whose source workspace
+    /// that folder's workspace index names - until it has a folder of its own.
+    /// </summary>
+    static string AppDataFolder(ICorpusDefinition corpus)
+    {
+        var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Glyphotype");
+        var own = Path.Combine(root, corpus.Name);
+        var legacyIndex = Path.Combine(root, "workspaces", "workspaces.json");
+
+        if (Directory.Exists(own) || !File.Exists(legacyIndex))
+            return own;
+
+        using var index = System.Text.Json.JsonDocument.Parse(File.ReadAllText(legacyIndex));
+        var ownsRoot = index.RootElement.TryGetProperty("Workspaces", out var workspaces)
+            && workspaces.EnumerateArray().Any(x =>
+                x.TryGetProperty("Name", out var name) && string.Equals(name.GetString(), corpus.Name, StringComparison.OrdinalIgnoreCase)
+                && (!x.TryGetProperty("Kind", out var kind) || kind.ToString() is "Source" or "0"));
+
+        return ownsRoot ? root : own;
     }
 
     /// <summary>

@@ -24,6 +24,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Glyphotype\Glyphotype.csproj" />
     <ProjectReference Include="..\Glyphotype.Distiller\Glyphotype.Distiller.csproj" />
+    <ProjectReference Include="..\Glyphotype.Samples.Forecasts\Glyphotype.Samples.Forecasts.csproj" />
   </ItemGroup>
 
 </Project>
